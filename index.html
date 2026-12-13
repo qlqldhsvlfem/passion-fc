@@ -19,11 +19,11 @@
       --navy-mid: #1A2F54;
       --gold-main: #D6A843;
       --gold-light: #F0CE7A;
-      --bg-paper: #F4EFE3;
+      --bg-paper: #F5F0E4;
     }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
-      background-color: #DFD9CA;
+      background-color: #DED8C8;
       color: #1A202C;
       letter-spacing: -0.015em;
     }
@@ -31,49 +31,20 @@
       background: linear-gradient(135deg, #0B1528 0%, #152646 60%, #1E355E 100%);
       border-bottom: 1.5px solid rgba(214, 168, 67, 0.55);
     }
-    /* 사진 속 스타디움 야간 조명 + 금테 프레임 컨셉 */
-    .stadium-showcase {
+    /* 경기장 관중석 + 잔디 + 금테 배경 */
+    .stadium-banner {
       position: relative;
-      background:
+      background-color: #0B172E;
+      background-image:
         linear-gradient(180deg,
-          rgba(7, 15, 31, 0.32) 0%,
-          rgba(10, 20, 41, 0.68) 54%,
-          rgba(7, 14, 29, 0.95) 100%
+          rgba(8, 16, 33, 0.25) 0%,
+          rgba(9, 19, 39, 0.62) 52%,
+          rgba(7, 14, 29, 0.94) 100%
         ),
-        radial-gradient(ellipse at 50% 18%, rgba(240, 206, 122, 0.28) 0%, rgba(36, 72, 126, 0.35) 42%, rgba(9, 18, 36, 0.92) 85%),
-        repeating-linear-gradient(90deg,
-          rgba(255, 255, 255, 0.04) 0px,
-          rgba(255, 255, 255, 0.04) 1px,
-          transparent 1px,
-          transparent 14px
-        ),
-        linear-gradient(180deg, #162B4F 0%, #0E1D38 55%, #081122 100%);
-      box-shadow:
-        inset 0 0 0 1px rgba(240, 206, 122, 0.45),
-        0 10px 22px rgba(10, 18, 34, 0.22);
-    }
-    .stadium-showcase::before,
-    .stadium-showcase::after {
-      content: "";
-      position: absolute;
-      width: 18px;
-      height: 18px;
-      border-color: #E5BE63;
-      pointer-events: none;
-    }
-    .stadium-showcase::before {
-      top: 7px;
-      left: 7px;
-      border-top: 2px solid;
-      border-left: 2px solid;
-      border-top-left-radius: 6px;
-    }
-    .stadium-showcase::after {
-      top: 7px;
-      right: 7px;
-      border-top: 2px solid;
-      border-right: 2px solid;
-      border-top-right-radius: 6px;
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 440'%3E%3Cdefs%3E%3ClinearGradient id='sky' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%230b1936'/%3E%3Cstop offset='55%25' stop-color='%2319345e'/%3E%3Cstop offset='100%25' stop-color='%230c1a33'/%3E%3C/linearGradient%3E%3ClinearGradient id='pitch' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%231d5c46'/%3E%3Cstop offset='100%25' stop-color='%2310382b'/%3E%3C/linearGradient%3E%3CradialGradient id='lampL' cx='0.2' cy='0.14' r='0.35'%3E%3Cstop offset='0%25' stop-color='%23fff3c4' stop-opacity='0.65'/%3E%3Cstop offset='100%25' stop-color='%23fff3c4' stop-opacity='0'/%3E%3C/radialGradient%3E%3CradialGradient id='lampR' cx='0.8' cy='0.14' r='0.35'%3E%3Cstop offset='0%25' stop-color='%23fff3c4' stop-opacity='0.65'/%3E%3Cstop offset='100%25' stop-color='%23fff3c4' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='800' height='440' fill='url(%23sky)'/%3E%3Cg fill='%2329497a' opacity='0.55'%3E%3Cpath d='M0 110 Q400 75 800 110 L800 245 Q400 215 0 245 Z'/%3E%3C/g%3E%3Cg fill='%236fa8dc' opacity='0.22'%3E%3Crect x='30' y='125' width='740' height='4'/%3E%3Crect x='45' y='142' width='710' height='4'/%3E%3Crect x='60' y='159' width='680' height='4'/%3E%3Crect x='75' y='176' width='650' height='4'/%3E%3Crect x='90' y='193' width='620' height='4'/%3E%3Crect x='105' y='210' width='590' height='4'/%3E%3C/g%3E%3Cpath d='M0 242 Q400 212 800 242 L800 440 L0 440 Z' fill='url(%23pitch)'/%3E%3Cg stroke='%239be3c4' stroke-opacity='0.22' stroke-width='2' fill='none'%3E%3Cellipse cx='400' cy='325' rx='150' ry='42'/%3E%3Cpath d='M170 250 L630 250 L740 420 L60 420 Z'/%3E%3C/g%3E%3Crect width='800' height='440' fill='url(%23lampL)'/%3E%3Crect width='800' height='440' fill='url(%23lampR)'/%3E%3Crect x='14' y='14' width='772' height='412' rx='14' fill='none' stroke='%23e2b957' stroke-opacity='0.55' stroke-width='2.5'/%3E%3C/svg%3E");
+      background-size: cover;
+      background-position: center;
+      box-shadow: 0 8px 18px rgba(10, 18, 34, 0.22);
     }
     .gold-card {
       background: #FFFDF8;
@@ -95,7 +66,7 @@
   </style>
 </head>
 <body class="min-h-screen select-none">
-  <div id="app" class="max-w-md mx-auto min-h-screen bg-[#F4EFE3] shadow-2xl flex flex-col relative pb-20 border-x border-[#D7D0C0]">
+  <div id="app" class="max-w-md mx-auto min-h-screen bg-[#F5F0E4] shadow-2xl flex flex-col relative pb-20 border-x border-[#D7D0C0]">
 
     <!-- 상단 헤더 -->
     <header class="club-header text-white px-3 py-2 flex items-center justify-between sticky top-0 z-20">
@@ -125,10 +96,9 @@
       </div>
     </header>
 
-    <!-- 사진 레이아웃 기반 첫 화면 (비로그인 시 / 55+ 및 11:11 제거) -->
+    <!-- 첫 화면 (비로그인 시 / 경기장 배경 + 상단 엠블럼 / 55+ 및 11:11 삭제) -->
     <main id="loginScreen" class="flex-1 px-3 pt-2.5 pb-2 space-y-2.5">
-      <!-- 상단 경기장 배너 -->
-      <section class="stadium-showcase rounded-xl border-[1.5px] border-[#D6A843]/80 px-3 pt-2.5 pb-3 text-center text-white overflow-hidden">
+      <section class="stadium-banner rounded-xl border-[1.5px] border-[#D6A843]/80 px-3 pt-2.5 pb-3 text-center text-white overflow-hidden">
         <div class="w-24 h-24 mx-auto flex items-center justify-center">
           <img src="./logo.png" alt="열정축구클럽 로고" class="w-full h-full object-contain scale-105 drop-shadow-[0_8px_14px_rgba(0,0,0,0.65)]"
                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
@@ -137,9 +107,9 @@
             <span class="text-base font-black text-white mt-0.5 leading-tight">PASSION<br/>FC</span>
           </div>
         </div>
-        <h2 class="text-[15px] font-black tracking-tight text-[#F3D58D] mt-0.5 leading-snug">Passion Football Club</h2>
-        <p class="text-[11.5px] font-extrabold text-white mt-0.5 leading-snug">세월이 깊어진 품격, 그라운드의 열정</p>
-        <p class="text-[10px] text-slate-200/95 mt-0.5 leading-tight">건강과 우정, 정통 축구의 가치를 함께하는 열정축구클럽</p>
+        <h2 class="text-[15px] font-black tracking-tight text-[#F3D58D] mt-0.5 leading-snug drop-shadow">Passion Football Club</h2>
+        <p class="text-[11.5px] font-extrabold text-white mt-0.5 leading-snug drop-shadow">세월이 깊어진 품격, 그라운드의 열정</p>
+        <p class="text-[10px] text-slate-200 mt-0.5 leading-tight drop-shadow">건강과 우정, 정통 축구의 가치를 함께하는 열정축구클럽</p>
       </section>
 
       <!-- 3칸 요약 카드 -->
@@ -739,4 +709,406 @@
       if (!text) return;
       input.value = '';
       await addDoc(collection(db, 'admin_room'), {
-        sender
+        sender: currentUser.name,
+        role: currentUser.role,
+        phone: currentUser.phone,
+        text,
+        createdAt: serverTimestamp()
+      });
+    };
+
+    window.appointMemberRole = async () => {
+      if (!currentUser?.isManager) return alert('운영진 선임은 관리자만 가능합니다.');
+      const phone = document.getElementById('appointMemberSelect').value;
+      const newRole = document.getElementById('appointRoleSelect').value;
+      if (!phone) return alert('직책을 선임할 회원을 먼저 선택해 주세요.');
+
+      const target = latestMembers.find(m => m.phone === phone);
+      if (!target) return alert('선택한 회원 정보를 찾을 수 없습니다.');
+
+      const finalRole = (newRole === '정회원' && matchesAdminCode(phone)) ? '관리자' : newRole;
+
+      if (!confirm(`${target.name} 님을 '${finalRole}'(으)로 선임/변경하시겠습니까?`)) return;
+
+      await setDoc(doc(db, 'members', phone), {
+        role: finalRole,
+        updatedAt: serverTimestamp()
+      }, { merge: true });
+
+      await addDoc(collection(db, 'admin_room'), {
+        sender: currentUser.name,
+        role: currentUser.role,
+        phone: currentUser.phone,
+        text: `[운영진 선임] ${target.name} → ${finalRole} 선임 완료`,
+        createdAt: serverTimestamp()
+      });
+
+      if (phone === currentUser.phone) {
+        const updatedPerms = buildPermissions(currentUser.name, finalRole, currentUser.phone);
+        currentUser = { ...currentUser, ...updatedPerms };
+        localStorage.setItem('passion_user', JSON.stringify(currentUser));
+        applyRoleVisibility();
+      }
+
+      alert(`${target.name} 님이 '${finalRole}'(으)로 설정되었습니다.`);
+    };
+
+    window.openMemberModal = async () => {
+      if (!currentUser?.isManager) return alert('회원 등록은 관리자만 가능합니다.');
+      const name = prompt('등록할 회원 성함 (예: 홍길동):');
+      if (!name) return;
+      const rawPhone = prompt('휴대전화 번호 (- 없이 입력):');
+      if (!rawPhone) return;
+      const phone = rawPhone.replace(/[^0-9]/g, '');
+      if (!phone) return alert('올바른 휴대전화 번호를 입력해 주세요.');
+      const roleInput = prompt('직책을 입력하세요 (회장, 총무, 감독, 코치, 정회원 중 선택 / 기본: 정회원):', '정회원');
+      const role = ['회장', '총무', '감독', '코치', '정회원'].includes((roleInput || '').trim())
+        ? roleInput.trim()
+        : '정회원';
+
+      const perms = buildPermissions(name, role, phone);
+      await setDoc(doc(db, 'members', phone), {
+        name: name.trim(),
+        phone,
+        role: perms.role,
+        updatedAt: serverTimestamp()
+      });
+      alert('회원이 등록되었습니다.');
+    };
+
+    window.removeMember = async (phone, name) => {
+      if (!currentUser?.isManager) return alert('회원 탈퇴 및 삭제는 관리자만 가능합니다.');
+      if (matchesAdminCode(phone)) return alert('지정 관리자 계정은 탈퇴 삭제할 수 없습니다.');
+      if (!confirm(`${name} 회원을 탈퇴 처리하고 회원명단에서 삭제하시겠습니까?`)) return;
+
+      await deleteDoc(doc(db, 'members', phone));
+      alert(`${name} 회원이 회원명단에서 삭제되었습니다.`);
+    };
+
+    window.openResultModal = async () => {
+      if (!currentUser?.isStaff) return alert('운영진만 경기 결과를 기록할 수 있습니다.');
+      const matchDate = prompt('경기 일자를 입력하세요 (예: 2026-12-13 일요일):');
+      if (!matchDate) return;
+      const opponent = prompt('상대팀 이름을 입력하세요 (예: 북부시니어FC):');
+      if (!opponent) return;
+      const ourScore = prompt('열정FC 득점을 입력하세요 (예: 3):', '0');
+      if (ourScore === null) return;
+      const oppScore = prompt(`${opponent.trim()} 득점을 입력하세요 (예: 1):`, '0');
+      if (oppScore === null) return;
+      const mom = prompt('MOM (수훈선수)을 입력하세요 (없으면 빈칸):', '');
+      const note = prompt('비고 / 경기 메모를 입력하세요 (예: 우천 친선전, 득점자 등):', '');
+
+      const s1 = Number(ourScore) || 0;
+      const s2 = Number(oppScore) || 0;
+      const outcome = s1 > s2 ? '승' : (s1 < s2 ? '패' : '무');
+
+      await addDoc(collection(db, 'results'), {
+        matchDate: matchDate.trim(),
+        opponent: opponent.trim(),
+        ourScore: s1,
+        oppScore: s2,
+        outcome,
+        mom: (mom || '').trim() || '-',
+        note: (note || '').trim() || '-',
+        matchInfo: `${matchDate.trim()} vs ${opponent.trim()}`,
+        score: `열정FC ${s1} : ${s2} ${opponent.trim()}`,
+        createdAt: serverTimestamp()
+      });
+    };
+
+    function startListeners() {
+      unsubs.forEach(fn => fn && fn());
+      unsubs = [];
+
+      unsubs.push(onSnapshot(query(collection(db, 'notices'), orderBy('createdAt', 'desc')), (snap) => {
+        const list = document.getElementById('noticeList');
+        if (snap.empty) {
+          list.innerHTML = '<p class="text-stone-400 text-xs py-2">등록된 공지사항이 없습니다.</p>';
+          return;
+        }
+        list.innerHTML = snap.docs.map(d => {
+          const item = d.data();
+          return `<div class="p-3 bg-[#FAF7EE] rounded-xl border border-stone-200">
+            <div class="flex items-start justify-between gap-2">
+              <div class="font-extrabold text-[#111E36]">${escapeHtml(item.title)}</div>
+              ${currentUser.isManager ? `<button onclick="deleteDocItem('notices', '${d.id}', '공지사항')" class="text-[11px] font-bold text-rose-600 bg-rose-50 border border-rose-200 px-2 py-0.5 rounded shrink-0">삭제</button>` : ''}
+            </div>
+            <div class="text-xs text-stone-700 mt-1 leading-relaxed whitespace-pre-line">${escapeHtml(item.content)}</div>
+            <div class="text-[11px] text-stone-400 mt-1.5">작성: ${escapeHtml(item.author)}</div>
+          </div>`;
+        }).join('');
+      }));
+
+      unsubs.push(onSnapshot(query(collection(db, 'matches'), orderBy('createdAt', 'desc')), (snap) => {
+        const list = document.getElementById('matchList');
+        if (snap.empty) {
+          list.innerHTML = '<p class="text-center text-stone-400 text-sm py-8 bg-[#FFFDF8] rounded-2xl border border-stone-200">등록된 경기 일정이 없습니다.</p>';
+          return;
+        }
+        const first = snap.docs[0].data();
+        document.getElementById('nextMatchTitle').innerText = first.date;
+        document.getElementById('nextMatchInfo').innerText = first.place;
+
+        list.innerHTML = snap.docs.map(d => {
+          const m = d.data();
+          const votesMap = m.votes || {};
+          const votes = Object.values(votesMap);
+          const attend = votes.filter(v => v.status === '참석');
+          const absent = votes.filter(v => v.status === '불참');
+          const myVote = votesMap[currentUser.phone]?.status || '미투표';
+
+          return `<div class="gold-card rounded-2xl p-3.5 space-y-2.5">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="flex items-center gap-1.5">
+                  <span class="text-[10.5px] font-extrabold text-[#9A7218] bg-[#FDF6E2] px-2 py-0.5 rounded border border-[#E6CE8A]">정기전</span>
+                  <span class="text-[10.5px] font-bold px-2 py-0.5 rounded ${myVote === '참석' ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : (myVote === '불참' ? 'bg-rose-50 text-rose-700 border border-rose-200' : 'bg-stone-100 text-stone-500')}">내 상태: ${myVote}</span>
+                </div>
+                <h4 class="font-extrabold text-sm text-[#111E36] mt-1">${escapeHtml(m.date)}</h4>
+                <p class="text-xs text-stone-600 mt-0.5">${escapeHtml(m.place)}</p>
+              </div>
+              ${currentUser.isManager ? `<button onclick="deleteDocItem('matches', '${d.id}', '경기일정')" class="text-[11px] font-bold text-rose-600 bg-rose-50 border border-rose-200 px-2 py-1 rounded-lg shrink-0">삭제</button>` : ''}
+            </div>
+
+            <div class="grid grid-cols-3 gap-1.5 text-center bg-[#FAF7EE] p-2 rounded-xl border border-stone-200">
+              <div>
+                <div class="text-[10px] text-stone-500">전체 투표</div>
+                <div class="text-sm font-black text-[#111E36]">${votes.length}명</div>
+              </div>
+              <div class="border-x border-stone-200">
+                <div class="text-[10px] text-emerald-700 font-bold">참석</div>
+                <div class="text-sm font-black text-emerald-700">${attend.length}명</div>
+              </div>
+              <div>
+                <div class="text-[10px] text-rose-700 font-bold">불참</div>
+                <div class="text-sm font-black text-rose-700">${absent.length}명</div>
+              </div>
+            </div>
+
+            <div class="flex gap-2">
+              <button onclick="voteMatch('${d.id}', '참석')" class="flex-1 py-2 rounded-xl btn-navy text-white font-bold text-xs">참석 투표 (${attend.length})</button>
+              <button onclick="voteMatch('${d.id}', '불참')" class="flex-1 py-2 rounded-xl bg-stone-200 text-stone-700 font-bold text-xs">불참 투표 (${absent.length})</button>
+            </div>
+
+            <div class="space-y-1 text-xs pt-1.5 border-t border-stone-100">
+              <div class="bg-emerald-50/70 border border-emerald-100 rounded-lg px-2.5 py-1.5 text-stone-700">
+                <span class="font-extrabold text-emerald-800">참석 명단:</span> ${attend.map(v => escapeHtml(v.name)).join(', ') || '아직 없음'}
+              </div>
+              <div class="bg-stone-50 border border-stone-200/80 rounded-lg px-2.5 py-1.5 text-stone-600">
+                <span class="font-extrabold text-stone-700">불참 명단:</span> ${absent.map(v => escapeHtml(v.name)).join(', ') || '없음'}
+              </div>
+            </div>
+          </div>`;
+        }).join('');
+      }));
+
+      unsubs.push(onSnapshot(query(collection(db, 'chats'), orderBy('createdAt', 'asc')), (snap) => {
+        const box = document.getElementById('chatMessages');
+        box.innerHTML = snap.docs.map(d => {
+          const c = d.data();
+          const isMe = c.phone === currentUser.phone;
+          return `<div class="flex flex-col ${isMe ? 'items-end' : 'items-start'}">
+            <div class="flex items-center gap-1.5 mb-0.5">
+              <span class="text-[10.5px] text-stone-500">${escapeHtml(c.sender)} · ${escapeHtml(c.role)}</span>
+              ${currentUser.isManager ? `<button onclick="deleteDocItem('chats', '${d.id}', '대화 메시지')" class="text-[10px] text-rose-500 hover:underline font-bold">삭제</button>` : ''}
+            </div>
+            <div class="px-3 py-2 rounded-2xl text-xs max-w-[82%] ${isMe ? 'btn-navy text-white' : 'bg-[#F5F0E4] border border-stone-200 text-stone-800'}">
+              ${escapeHtml(c.text)}
+            </div>
+          </div>`;
+        }).join('');
+        box.scrollTop = box.scrollHeight;
+      }));
+
+      unsubs.push(onSnapshot(query(collection(db, 'photos'), orderBy('createdAt', 'desc')), (snap) => {
+        const list = document.getElementById('photoList');
+        if (snap.empty) {
+          list.innerHTML = '<p class="text-center text-stone-400 text-xs py-10 bg-[#FFFDF8] rounded-2xl border border-stone-200">등록된 사진이 없습니다. 첫 번째 클럽 사진을 올려보세요!</p>';
+          return;
+        }
+        list.innerHTML = snap.docs.map(d => {
+          const p = d.data();
+          return `<div class="gold-card rounded-2xl overflow-hidden">
+            <div class="bg-[#0B1528] flex items-center justify-center">
+              <img src="${p.imageData}" alt="${escapeHtml(p.caption || '클럽 사진')}" class="w-full max-h-72 object-contain" />
+            </div>
+            <div class="p-3 flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <p class="text-xs font-extrabold text-[#111E36] break-words">${escapeHtml(p.caption || '')}</p>
+                <p class="text-[10.5px] text-stone-400 mt-1">등록: ${escapeHtml(p.author || '회원')}</p>
+              </div>
+              ${currentUser.isManager ? `<button onclick="deleteDocItem('photos', '${d.id}', '사진 게시물')" class="text-[11px] font-bold text-rose-600 bg-rose-50 border border-rose-200 px-2 py-0.5 rounded-lg shrink-0">삭제</button>` : ''}
+            </div>
+          </div>`;
+        }).join('');
+      }));
+
+      unsubs.push(onSnapshot(collection(db, 'members'), (snap) => {
+        const list = document.getElementById('memberList');
+        const selectEl = document.getElementById('appointMemberSelect');
+
+        latestMembers = snap.docs.map(d => {
+          const m = d.data();
+          const rawKey = (m.phone || d.id).trim();
+          const phoneVal = matchesAdminCode(rawKey) ? 'qsy145420' : rawKey.replace(/[^0-9]/g, '');
+          const normalizedRole = matchesAdminCode(phoneVal)
+            ? '관리자'
+            : (m.role === '관리자' ? '정회원' : (m.role || '정회원'));
+          return {
+            name: m.name || '이름없음',
+            phone: phoneVal,
+            role: normalizedRole
+          };
+        });
+
+        const myDoc = latestMembers.find(x => x.phone === currentUser.phone);
+        if (myDoc && myDoc.role !== currentUser.role) {
+          currentUser = { ...currentUser, ...buildPermissions(currentUser.name, myDoc.role, currentUser.phone) };
+          localStorage.setItem('passion_user', JSON.stringify(currentUser));
+          applyRoleVisibility();
+        }
+
+        if (selectEl) {
+          const prevVal = selectEl.value;
+          selectEl.innerHTML = '<option value="">선임할 회원을 선택하세요</option>' +
+            latestMembers.map(m => {
+              const labelContact = formatMemberContactForView(m.phone, currentUser.isManager);
+              return `<option value="${m.phone}">${escapeHtml(m.name)} (${escapeHtml(labelContact)}) · 현재: ${escapeHtml(m.role)}</option>`;
+            }).join('');
+          if (prevVal) selectEl.value = prevVal;
+        }
+
+        if (!latestMembers.length) {
+          list.innerHTML = '<p class="text-center text-stone-400 text-xs py-8 bg-[#FFFDF8] rounded-2xl border border-stone-200">등록된 회원이 없습니다.</p>';
+          return;
+        }
+
+        list.innerHTML = latestMembers.map(m => {
+          const isExec = m.role !== '정회원';
+          const isAdminAccount = matchesAdminCode(m.phone);
+          const canDeleteThis = currentUser.isManager && !isAdminAccount && m.phone !== currentUser.phone;
+          const isPhoneCallable = !isAdminAccount && /^[0-9]{7,}$/.test(m.phone);
+          const displayContact = formatMemberContactForView(m.phone, currentUser.isManager);
+
+          return `<div class="flex items-center justify-between gap-2 bg-[#FFFDF8] p-3 rounded-xl border border-stone-200">
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="font-extrabold text-xs text-[#111E36] truncate">${escapeHtml(m.name)}</span>
+                <span class="text-[10px] px-2 py-0.5 rounded-full ${isExec ? 'bg-[#FDF6E2] text-[#9A7218] border border-[#E6CE8A] font-bold' : 'bg-stone-100 text-stone-600'}">${escapeHtml(m.role)}</span>
+              </div>
+              <p class="text-[11px] text-stone-500 mt-0.5">${escapeHtml(displayContact)}</p>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              ${isPhoneCallable ? `<a href="tel:${m.phone}" class="bg-[#111E36] text-[#F0CE7A] text-[11px] font-bold px-2.5 py-1.5 rounded-lg">전화</a>` : ''}
+              ${canDeleteThis ? `<button onclick="removeMember('${m.phone}', '${(m.name || '').replace(/'/g, "\\'")}')" class="bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-[11px] font-bold px-2 py-1.5 rounded-lg">탈퇴</button>` : ''}
+            </div>
+          </div>`;
+        }).join('');
+      }));
+
+      if (currentUser.isManager) {
+        unsubs.push(onSnapshot(query(collection(db, 'applicants'), orderBy('createdAt', 'desc')), (snap) => {
+          const box = document.getElementById('applicantList');
+          if (snap.empty) {
+            box.innerHTML = '<p class="text-stone-400">접수된 입단 신청이 없습니다.</p>';
+            return;
+          }
+          box.innerHTML = snap.docs.map(d => {
+            const a = d.data();
+            return `<div class="p-2.5 rounded-lg bg-[#FAF7EE] border border-stone-200 flex justify-between items-center gap-2">
+              <div>
+                <span class="font-bold text-[#111E36]">${escapeHtml(a.name)}</span> (${escapeHtml(a.position)})
+                <div class="text-stone-500 mt-0.5">${escapeHtml(a.phone)}</div>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <a href="tel:${a.phone}" class="bg-[#111E36] text-[#F0CE7A] text-[11px] font-bold px-2 py-1 rounded-lg">연락</a>
+                <button onclick="deleteDocItem('applicants', '${d.id}', '입단 신청자')" class="bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-[11px] font-bold px-2 py-1 rounded-lg">삭제</button>
+              </div>
+            </div>`;
+          }).join('');
+        }));
+
+        unsubs.push(onSnapshot(query(collection(db, 'admin_room'), orderBy('createdAt', 'asc')), (snap) => {
+          const box = document.getElementById('adminMessages');
+          if (snap.empty) {
+            box.innerHTML = '<p class="text-center text-stone-400 text-xs py-7">관리자 방 기록이 없습니다. 운영 안건이나 선임 메모를 남겨보세요.</p>';
+            return;
+          }
+          box.innerHTML = snap.docs.map(d => {
+            const item = d.data();
+            return `<div class="p-2.5 rounded-xl bg-[#FDF6E2] border border-[#E6CE8A]">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[10.5px] font-bold text-[#9A7218]">${escapeHtml(item.sender)} · ${escapeHtml(item.role)}</span>
+                <button onclick="deleteDocItem('admin_room', '${d.id}', '관리자 메모')" class="text-[10px] font-bold text-rose-600 hover:underline">삭제</button>
+              </div>
+              <div class="text-xs text-[#111E36] mt-1 whitespace-pre-line">${escapeHtml(item.text)}</div>
+            </div>`;
+          }).join('');
+          box.scrollTop = box.scrollHeight;
+        }));
+      }
+
+      unsubs.push(onSnapshot(query(collection(db, 'results'), orderBy('createdAt', 'desc')), (snap) => {
+        const list = document.getElementById('resultList');
+        if (snap.empty) {
+          list.innerHTML = '<p class="text-center text-stone-400 text-xs py-8 bg-[#FFFDF8] rounded-2xl border border-stone-200">기록된 경기 결과가 없습니다.</p>';
+          return;
+        }
+        list.innerHTML = snap.docs.map(d => {
+          const r = d.data();
+          const hasStructured = r.opponent !== undefined && r.ourScore !== undefined;
+          const outcomeBadge = r.outcome === '승'
+            ? 'bg-emerald-100 text-emerald-800 border-emerald-300'
+            : (r.outcome === '패' ? 'bg-rose-100 text-rose-800 border-rose-300' : 'bg-amber-100 text-amber-800 border-amber-300');
+
+          return `<div class="gold-card rounded-2xl overflow-hidden">
+            <div class="club-header text-white px-3 py-2 flex items-center justify-between gap-2">
+              <span class="text-[11px] font-bold text-[#F0CE7A]">${escapeHtml(r.matchDate || r.matchInfo || '경기 기록')}</span>
+              <div class="flex items-center gap-1.5">
+                ${r.outcome ? `<span class="text-[10px] font-black px-2 py-0.5 rounded border ${outcomeBadge}">${escapeHtml(r.outcome)}</span>` : ''}
+                ${currentUser.isManager ? `<button onclick="deleteDocItem('results', '${d.id}', '경기 결과')" class="text-[10px] font-bold bg-rose-500/90 text-white px-2 py-0.5 rounded">삭제</button>` : ''}
+              </div>
+            </div>
+
+            ${hasStructured ? `
+              <div class="p-3 space-y-2">
+                <div class="grid grid-cols-3 items-center text-center bg-[#FAF7EE] border border-stone-200 rounded-xl py-2.5 px-2">
+                  <div>
+                    <div class="text-[9.5px] font-bold text-[#9A7218]">HOME</div>
+                    <div class="text-xs font-black text-[#111E36] mt-0.5">열정FC</div>
+                  </div>
+                  <div class="bg-[#111E36] text-[#F0CE7A] rounded-xl py-1 px-2 font-black text-base tracking-wider">
+                    ${r.ourScore} : ${r.oppScore}
+                  </div>
+                  <div>
+                    <div class="text-[9.5px] font-bold text-stone-400">AWAY</div>
+                    <div class="text-xs font-black text-stone-800 mt-0.5 truncate">${escapeHtml(r.opponent)}</div>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2 text-xs">
+                  <div class="bg-[#FDF6E2] border border-[#E6CE8A] rounded-xl p-2">
+                    <div class="text-[9.5px] font-bold text-[#9A7218]">🏅 MOM (수훈선수)</div>
+                    <div class="font-extrabold text-[#111E36] mt-0.5">${escapeHtml(r.mom || '-')}</div>
+                  </div>
+                  <div class="bg-[#FAF7EE] border border-stone-200 rounded-xl p-2">
+                    <div class="text-[9.5px] font-bold text-stone-500">📝 비고</div>
+                    <div class="font-semibold text-stone-700 mt-0.5 break-words">${escapeHtml(r.note || '-')}</div>
+                  </div>
+                </div>
+              </div>
+            ` : `
+              <div class="p-3 flex justify-between items-center">
+                <span class="text-xs font-bold text-stone-700">${escapeHtml(r.matchInfo || '')}</span>
+                <span class="text-sm font-black text-[#111E36] bg-[#FDF6E2] px-2.5 py-1 rounded-lg border border-[#E6CE8A]">${escapeHtml(r.score || '')}</span>
+              </div>
+            `}
+          </div>`;
+        }).join('');
+      }));
+    }
+
+    if (currentUser) initAppUI();
+  </script>
+</body>
+</html>
