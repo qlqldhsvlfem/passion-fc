@@ -218,25 +218,27 @@
         <div id="matchList" class="space-y-3"></div>
       </section>
 
-      <!-- 탭 3: 실시간 단체 대화방 (사진 첨부 + 링크 연결) -->
+      <!-- 탭 3: 실시간 단체 대화방 (여러 장 사진 첨부 + 클릭 확대/넘김 + 링크 연결) -->
       <section id="tab-chat" class="hidden flex flex-col h-[calc(100vh-145px)]">
         <div class="flex items-center justify-between mb-2">
           <h2 class="font-extrabold text-base text-[#111E36]">💬 회원 단체 대화방</h2>
-          <span class="text-[10.5px] font-bold text-stone-500 bg-[#FFFDF8] px-2.5 py-0.5 rounded-full border border-stone-200">사진 · 링크 공유 가능</span>
+          <span class="text-[10.5px] font-bold text-stone-500 bg-[#FFFDF8] px-2.5 py-0.5 rounded-full border border-stone-200">다중 사진 · 링크 공유</span>
         </div>
         <div id="chatMessages" class="flex-1 bg-[#FFFDF8] rounded-2xl p-3 overflow-y-auto space-y-2 border border-stone-200 shadow-inner"></div>
 
-        <div id="chatPhotoPreviewWrap" class="hidden mt-1.5 relative bg-[#FFFDF8] p-1.5 rounded-xl border border-[#D6A843]/60 flex items-center gap-2">
-          <img id="chatPhotoPreviewImg" src="" alt="채팅 사진 미리보기" class="w-12 h-12 rounded-lg object-cover bg-stone-100 shrink-0" />
-          <span class="text-[11px] font-bold text-[#111E36] truncate flex-1">첨부할 사진이 선택되었습니다.</span>
-          <button type="button" onclick="clearChatPhoto()" class="text-[10.5px] font-bold bg-rose-50 text-rose-600 border border-rose-200 px-2 py-1 rounded-lg shrink-0">취소</button>
+        <div id="chatPhotoPreviewWrap" class="hidden mt-1.5 bg-[#FFFDF8] p-2 rounded-xl border border-[#D6A843]/60 space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span id="chatPhotoPreviewCount" class="text-[11px] font-extrabold text-[#111E36]">첨부 사진: 0장</span>
+            <button type="button" onclick="clearChatPhotos()" class="text-[10.5px] font-bold bg-rose-50 text-rose-600 border border-rose-200 px-2 py-0.5 rounded-full">전체 취소</button>
+          </div>
+          <div id="chatPhotoPreviewGrid" class="flex gap-1.5 overflow-x-auto pb-0.5"></div>
         </div>
 
         <div class="mt-2 flex gap-1.5 items-center">
-          <label for="chatPhotoInput" title="사진 첨부" class="cursor-pointer bg-[#FFFDF8] hover:bg-stone-100 border border-stone-300 text-[#111E36] font-extrabold px-2.5 py-2.5 rounded-xl text-xs shrink-0">
+          <label for="chatPhotoInput" title="사진 여러 장 첨부" class="cursor-pointer bg-[#FFFDF8] hover:bg-stone-100 border border-stone-300 text-[#111E36] font-extrabold px-2.5 py-2.5 rounded-xl text-xs shrink-0">
             📷
           </label>
-          <input id="chatPhotoInput" type="file" accept="image/*" class="hidden" onchange="previewChatPhoto(event)" />
+          <input id="chatPhotoInput" type="file" accept="image/*" multiple class="hidden" onchange="previewChatPhotos(event)" />
           <input id="chatInput" type="text" placeholder="메시지나 https:// 링크를 입력하세요..."
                  onkeypress="if(event.key==='Enter') sendChat()"
                  class="flex-1 min-w-0 px-3 py-2.5 rounded-xl border border-stone-300 bg-white text-xs focus:outline-none focus:border-[#111E36]" />
@@ -391,7 +393,7 @@
       </button>
     </nav>
 
-    <!-- 사진첩 사진 1장씩 보기 & 단독 확대/축소 모달 -->
+    <!-- 사진첩 · 단체대화방 사진 1장씩 보기 & 단독 확대/축소 모달 -->
     <div id="photoLightboxModal" class="hidden fixed inset-0 z-50 bg-black/90 flex flex-col justify-between p-3" onclick="if(event.target===this) closePhotoLightbox()">
       <div class="flex items-center justify-between text-white gap-2">
         <div class="min-w-0">
@@ -455,8 +457,11 @@
     let latestMembers = [];
 
     let pendingCompressedPhotos = [];
-    let pendingChatPhoto = '';
+    let pendingChatPhotos = [];
+    let chatMessageGroups = [];
     let photoGalleryGroups = [];
+
+    let activeLightboxSource = 'gallery'; // 'gallery' | 'chat'
     let activeGroupIdx = 0;
     let activePhotoIdx = 0;
 
@@ -476,7 +481,7 @@
         .replace(/'/g, '&#39;');
     }
 
-    function compressImageFile(file, maxDim = 800, quality = 0.65) {
+    function compressImageFile(file, maxDim = 960, quality = 0.75) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
         reader.onload = (e) => {
@@ -525,6 +530,12 @@
       }
       html += escapeHtml(text.slice(lastIndex));
       return html;
+    }
+
+    function getGroupImages(docData) {
+      if (Array.isArray(docData?.images) && docData.images.length) return docData.images;
+      if (docData?.imageData) return [docData.imageData];
+      return [];
     }
 
     function matchesAdminCode(val = '') {
@@ -749,30 +760,74 @@
       });
     };
 
-    window.previewChatPhoto = async (event) => {
-      const file = event.target.files?.[0];
-      if (!file) return;
+    /* 단체대화방 다중 사진 미리보기 & 전송 */
+    window.previewChatPhotos = async (event) => {
+      const files = Array.from(event.target.files || []);
+      if (!files.length) return;
+
+      const maxChatFiles = 6;
+      const selected = files.slice(0, maxChatFiles);
+      if (files.length > maxChatFiles) {
+        alert(`단체대화방은 한 번에 최대 ${maxChatFiles}장까지 첨부할 수 있어 앞의 ${maxChatFiles}장만 불러옵니다.`);
+      }
+
+      const btn = document.getElementById('chatSendBtn');
+      btn.disabled = true;
       try {
-        pendingChatPhoto = await compressImageFile(file, 800, 0.7);
-        document.getElementById('chatPhotoPreviewImg').src = pendingChatPhoto;
-        document.getElementById('chatPhotoPreviewWrap').classList.remove('hidden');
+        const list = [];
+        for (const f of selected) {
+          list.push(await compressImageFile(f, 800, 0.7));
+        }
+        pendingChatPhotos = list;
+        renderChatPhotoPreview();
       } catch (e) {
         alert('채팅 사진을 불러오는 중 오류가 발생했습니다.');
+      } finally {
+        btn.disabled = false;
       }
     };
 
-    window.clearChatPhoto = () => {
-      pendingChatPhoto = '';
+    function renderChatPhotoPreview() {
+      const wrap = document.getElementById('chatPhotoPreviewWrap');
+      const grid = document.getElementById('chatPhotoPreviewGrid');
+      const countEl = document.getElementById('chatPhotoPreviewCount');
+
+      if (!pendingChatPhotos.length) {
+        wrap.classList.add('hidden');
+        grid.innerHTML = '';
+        return;
+      }
+
+      countEl.innerText = `첨부 사진: ${pendingChatPhotos.length}장`;
+      grid.innerHTML = pendingChatPhotos.map((src, idx) => `
+        <div class="relative w-12 h-12 rounded-lg overflow-hidden border border-stone-200 bg-stone-100 shrink-0">
+          <img src="${src}" alt="채팅 미리보기 ${idx + 1}" class="w-full h-full object-cover" />
+          <button type="button" onclick="removeChatPreviewPhoto(${idx})" class="absolute top-0.5 right-0.5 bg-black/75 text-white text-[9px] font-bold w-4 h-4 rounded-full leading-none">×</button>
+        </div>
+      `).join('');
+      wrap.classList.remove('hidden');
+    }
+
+    window.removeChatPreviewPhoto = (idx) => {
+      pendingChatPhotos.splice(idx, 1);
+      renderChatPhotoPreview();
+      if (!pendingChatPhotos.length) {
+        const input = document.getElementById('chatPhotoInput');
+        if (input) input.value = '';
+      }
+    };
+
+    window.clearChatPhotos = () => {
+      pendingChatPhotos = [];
       const input = document.getElementById('chatPhotoInput');
       if (input) input.value = '';
-      document.getElementById('chatPhotoPreviewImg').src = '';
-      document.getElementById('chatPhotoPreviewWrap').classList.add('hidden');
+      renderChatPhotoPreview();
     };
 
     window.sendChat = async () => {
       const input = document.getElementById('chatInput');
       const text = input.value.trim();
-      if (!text && !pendingChatPhoto) return;
+      if (!text && !pendingChatPhotos.length) return;
 
       const btn = document.getElementById('chatSendBtn');
       btn.disabled = true;
@@ -782,18 +837,20 @@
           role: currentUser.role,
           phone: currentUser.phone,
           text,
-          imageData: pendingChatPhoto || '',
+          images: pendingChatPhotos,
+          imageData: pendingChatPhotos[0] || '',
           createdAt: serverTimestamp()
         });
         input.value = '';
-        clearChatPhoto();
+        clearChatPhotos();
       } catch (e) {
-        alert('메시지 전송 중 오류가 발생했습니다.');
+        alert('메시지 전송 중 오류가 발생했습니다. 사진 수를 줄여 다시 시도해 주세요.');
       } finally {
         btn.disabled = false;
       }
     };
 
+    /* 사진첩 다중 사진 미리보기 & 업로드 */
     window.previewSelectedPhotos = async (event) => {
       const files = Array.from(event.target.files || []);
       if (!files.length) return;
@@ -811,7 +868,7 @@
       try {
         const compressedList = [];
         for (const f of selected) {
-          compressedList.push(await compressImageFile(f, 800, 0.65));
+          compressedList.push(await compressImageFile(f, 960, 0.75));
         }
         pendingCompressedPhotos = compressedList;
         renderPhotoPreviewGrid();
@@ -885,12 +942,6 @@
       }
     };
 
-    function getGroupImages(docData) {
-      if (Array.isArray(docData?.images) && docData.images.length) return docData.images;
-      if (docData?.imageData) return [docData.imageData];
-      return [];
-    }
-
     window.selectCardPhoto = (groupIdx, photoIdx) => {
       const group = photoGalleryGroups[groupIdx];
       if (!group) return;
@@ -907,6 +958,13 @@
       renderPhotoGalleryList();
     };
 
+    /* 사진첩 & 단체대화방 공용 확대/축소 + 1장씩 넘기기 */
+    function getActiveLightboxGroup() {
+      return activeLightboxSource === 'chat'
+        ? chatMessageGroups[activeGroupIdx]
+        : photoGalleryGroups[activeGroupIdx];
+    }
+
     function applyPhotoTransform() {
       const img = document.getElementById('lightboxImg');
       if (!img) return;
@@ -920,10 +978,12 @@
     }
 
     function syncLightboxView() {
-      const group = photoGalleryGroups[activeGroupIdx];
+      const group = getActiveLightboxGroup();
       if (!group || !group.images.length) return;
       activePhotoIdx = Math.max(0, Math.min(group.images.length - 1, activePhotoIdx));
-      group.currentIdx = activePhotoIdx;
+      if (activeLightboxSource === 'gallery') {
+        group.currentIdx = activePhotoIdx;
+      }
 
       zoomScale = 1;
       panX = 0;
@@ -935,15 +995,30 @@
       document.getElementById('lightboxImg').src = group.images[activePhotoIdx];
       document.getElementById('lightboxCaption').innerText = group.caption || '열정축구클럽 사진';
       document.getElementById('lightboxCounter').innerText = `${activePhotoIdx + 1} / ${group.images.length}`;
-      document.getElementById('lightboxAuthor').innerText = group.author ? `· 등록: ${group.author}` : '';
+      document.getElementById('lightboxAuthor').innerText = group.author ? `· ${group.author}` : '';
       applyPhotoTransform();
     }
 
-    window.openPhotoLightboxByIndex = (groupIdx, photoIdx = null) => {
-      const group = photoGalleryGroups[groupIdx];
-      if (!group || !group.images.length) return;
-      activeGroupIdx = groupIdx;
-      activePhotoIdx = photoIdx !== null ? photoIdx : (group.currentIdx || 0);
+    window.openPhotoLightboxByIndex = (groupIdx, photoIdx = 0) => {
+      activeLightboxSource = 'gallery';
+      const group = getActiveLightboxGroup();
+      if (!group || !group.images.length) {
+        activeGroupIdx = groupIdx;
+        activePhotoIdx = photoIdx;
+      } else {
+        activeGroupIdx = groupIdx;
+        activePhotoIdx = photoIdx;
+      }
+      if (!getActiveLightboxGroup()?.images?.length) return;
+      syncLightboxView();
+      document.getElementById('photoLightboxModal').classList.remove('hidden');
+    };
+
+    window.openChatPhotoLightbox = (msgIdx, photoIdx = 0) => {
+      activeLightboxSource = 'chat';
+      activeGroupIdx = msgIdx;
+      activePhotoIdx = photoIdx;
+      if (!getActiveLightboxGroup()?.images?.length) return;
       syncLightboxView();
       document.getElementById('photoLightboxModal').classList.remove('hidden');
     };
@@ -957,12 +1032,14 @@
     };
 
     window.stepLightboxPhoto = (delta) => {
-      const group = photoGalleryGroups[activeGroupIdx];
+      const group = getActiveLightboxGroup();
       if (!group || !group.images.length) return;
       const len = group.images.length;
       activePhotoIdx = (activePhotoIdx + delta + len) % len;
       syncLightboxView();
-      renderPhotoGalleryList();
+      if (activeLightboxSource === 'gallery') {
+        renderPhotoGalleryList();
+      }
     };
 
     window.adjustPhotoZoom = (delta) => {
@@ -1279,15 +1356,42 @@
 
       unsubs.push(onSnapshot(query(collection(db, 'chats'), orderBy('createdAt', 'asc')), (snap) => {
         const box = document.getElementById('chatMessages');
-        box.innerHTML = snap.docs.map(d => {
+        chatMessageGroups = snap.docs.map(d => {
+          const c = d.data();
+          return {
+            id: d.id,
+            images: getGroupImages(c),
+            caption: c.text || '단체대화방 사진',
+            author: `${c.sender || '회원'} · ${c.role || '정회원'}`
+          };
+        });
+
+        box.innerHTML = snap.docs.map((d, msgIdx) => {
           const c = d.data();
           const isMe = c.phone === currentUser.phone;
-          const imgHtml = c.imageData
-            ? `<img src="${c.imageData}" alt="대화 첨부 사진" class="rounded-xl max-h-52 w-auto object-contain mb-1.5 border border-black/10" />`
-            : '';
+          const imgs = getGroupImages(c);
+
+          let imgHtml = '';
+          if (imgs.length === 1) {
+            imgHtml = `<div class="relative mb-1.5 cursor-zoom-in" onclick="openChatPhotoLightbox(${msgIdx}, 0)">
+              <img src="${imgs[0]}" alt="대화 첨부 사진" class="rounded-xl max-h-52 w-auto object-contain border border-black/10" />
+              <span class="absolute bottom-1.5 right-1.5 bg-black/70 text-[#F0CE7A] text-[9.5px] font-bold px-1.5 py-0.5 rounded-full">🔍 확대</span>
+            </div>`;
+          } else if (imgs.length > 1) {
+            imgHtml = `<div class="grid grid-cols-2 gap-1 mb-1.5">
+              ${imgs.map((src, pIdx) => `
+                <div class="relative aspect-square rounded-lg overflow-hidden border border-black/10 cursor-zoom-in bg-black/20" onclick="openChatPhotoLightbox(${msgIdx}, ${pIdx})">
+                  <img src="${src}" alt="대화 사진 ${pIdx + 1}" class="w-full h-full object-cover" />
+                  <span class="absolute bottom-1 right-1 bg-black/70 text-[#F0CE7A] text-[9px] font-bold px-1.5 py-0.5 rounded-full">${pIdx + 1}/${imgs.length}</span>
+                </div>
+              `).join('')}
+            </div>`;
+          }
+
           const textHtml = c.text
             ? `<div class="leading-relaxed whitespace-pre-wrap break-words">${formatChatBubbleHtml(c.text, isMe)}</div>`
             : '';
+
           return `<div class="flex flex-col ${isMe ? 'items-end' : 'items-start'}">
             <div class="flex items-center gap-1.5 mb-0.5">
               <span class="text-[10.5px] text-stone-500">${escapeHtml(c.sender)} · ${escapeHtml(c.role)}</span>
