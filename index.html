@@ -31,6 +31,12 @@
       background: linear-gradient(135deg, #0D172A 0%, #172847 65%, #1F355E 100%);
       border-bottom: 2px solid rgba(212, 168, 67, 0.55);
     }
+    .stadium-hero {
+      background:
+        linear-gradient(180deg, rgba(10, 18, 34, 0.62) 0%, rgba(13, 24, 46, 0.86) 68%, rgba(10, 18, 34, 0.96) 100%),
+        repeating-linear-gradient(90deg, rgba(255,255,255,0.03) 0px, rgba(255,255,255,0.03) 2px, transparent 2px, transparent 28px),
+        linear-gradient(135deg, #101E38 0%, #1D3557 50%, #0E1A2F 100%);
+    }
     .gold-border-card {
       border: 1px solid rgba(212, 168, 67, 0.35);
     }
@@ -49,18 +55,24 @@
 <body class="min-h-screen select-none">
   <div id="app" class="max-w-md mx-auto min-h-screen bg-[#F6F5F0] shadow-2xl flex flex-col relative pb-24 border-x border-[#D8D2C5]">
 
-    <!-- 상단 헤더 -->
+    <!-- 상단 헤더 (좌측 사각형 엠블럼 확대) -->
     <header class="club-header text-white px-3.5 py-2.5 flex items-center justify-between sticky top-0 z-20 shadow-md">
       <div class="flex items-center gap-2.5 min-w-0">
-        <div class="w-11 h-11 rounded-xl bg-[#0D172A] border border-[#D4A843]/75 flex items-center justify-center p-0.5 overflow-hidden shrink-0">
-          <img src="./logo.png" alt="PASSION FC 로고" class="w-full h-full object-contain"
+        <div class="w-12 h-12 rounded-xl bg-[#0D172A] border border-[#D4A843]/80 flex items-center justify-center overflow-hidden shrink-0 shadow-sm">
+          <img src="./logo.png" alt="PASSION FC 로고" class="w-full h-full object-contain scale-110"
                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
           <div class="hidden w-full h-full flex-col items-center justify-center text-center leading-none">
-            <span class="text-[9px] font-black text-[#E8C776]">PFC</span>
+            <span class="text-[10px] font-black text-[#E8C776]">PFC</span>
             <span class="text-[8px] text-white/80 mt-0.5">2019</span>
           </div>
         </div>
-        <h1 class="font-extrabold text-[16px] tracking-tight text-white truncate">열정축구클럽</h1>
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5">
+            <h1 class="font-extrabold text-[16px] tracking-tight text-white truncate">열정축구클럽</h1>
+            <span class="text-[10px] font-extrabold text-[#E8C776] bg-white/10 border border-[#D4A843]/40 px-1.5 py-0.5 rounded shrink-0">EST. 2019</span>
+          </div>
+          <p class="text-[11px] text-slate-300 truncate">정통 축구클럽 회원 공간</p>
+        </div>
       </div>
 
       <div id="userBadge" class="hidden flex items-center gap-1.5 shrink-0 ml-2">
@@ -71,21 +83,45 @@
       </div>
     </header>
 
-    <!-- 로고 중심 입장 화면 (비로그인 시) -->
-    <main id="loginScreen" class="flex-1 px-5 py-5 flex flex-col justify-center space-y-5">
-      <div class="flex flex-col items-center justify-center">
-        <div class="w-72 h-80 rounded-2xl club-header border-2 border-[#D4A843]/70 p-2.5 flex items-center justify-center shadow-xl overflow-hidden">
-          <img src="./logo.png" alt="열정축구클럽 로고" class="w-full h-full object-contain drop-shadow-[0_10px_18px_rgba(0,0,0,0.45)]"
+    <!-- 로고 상단 배치 입장 화면 (비로그인 시) -->
+    <main id="loginScreen" class="flex-1 p-4 space-y-4">
+      <!-- 상단으로 올린 중앙 엠블럼 배너 -->
+      <section class="stadium-hero rounded-2xl border-2 border-[#D4A843]/70 p-4 text-center text-white shadow-lg">
+        <div class="w-40 h-44 mx-auto flex items-center justify-center">
+          <img src="./logo.png" alt="열정축구클럽 로고" class="w-full h-full object-contain scale-105 drop-shadow-[0_10px_18px_rgba(0,0,0,0.5)]"
                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-          <div class="hidden w-full h-full flex-col items-center justify-center p-4 text-center">
+          <div class="hidden w-36 h-40 rounded-2xl bg-[#0D172A] border border-[#D4A843] flex-col items-center justify-center p-3">
             <span class="text-xs font-bold tracking-widest text-[#E8C776]">EST. 2019</span>
-            <span class="text-2xl font-black text-white mt-1.5 leading-tight">PASSION<br/>FC</span>
+            <span class="text-xl font-black text-white mt-1 leading-tight">PASSION<br/>FC</span>
           </div>
         </div>
-      </div>
+        <h2 class="text-lg font-black tracking-tight text-[#F3D58D] mt-2">Passion Football Club</h2>
+        <p class="text-xs font-semibold text-white mt-1">세월이 깊어진 품격, 그라운드의 열정</p>
+        <p class="text-[11px] text-slate-300 mt-1">건강과 우정, 정통 축구의 가치를 함께하는 열정축구클럽</p>
+      </section>
+
+      <!-- 3칸 요약 카드 -->
+      <section class="grid grid-cols-3 gap-2 text-center">
+        <div class="bg-white rounded-xl py-2.5 px-2 border border-stone-200 shadow-2xs">
+          <div class="text-xs font-extrabold text-[#111E36]">일요일 오후</div>
+          <div class="text-[10px] text-stone-500 mt-0.5">정기 매치 우선</div>
+        </div>
+        <div class="bg-white rounded-xl py-2.5 px-2 border border-stone-200 shadow-2xs">
+          <div class="text-xs font-extrabold text-[#111E36]">정통 매치</div>
+          <div class="text-[10px] text-stone-500 mt-0.5">품격 있는 경기</div>
+        </div>
+        <div class="bg-white rounded-xl py-2.5 px-2 border border-stone-200 shadow-2xs">
+          <div class="text-xs font-extrabold text-[#111E36]">월 1~2회</div>
+          <div class="text-[10px] text-stone-500 mt-0.5">친선 교류전</div>
+        </div>
+      </section>
 
       <!-- 회원 입장 카드 -->
-      <div class="bg-white rounded-2xl p-5 shadow-sm gold-border-card space-y-4">
+      <section class="bg-white rounded-2xl p-5 shadow-sm gold-border-card space-y-4">
+        <div class="flex items-center justify-between">
+          <h3 class="font-extrabold text-[15px] text-[#111E36]">회원 입장</h3>
+          <span class="text-[10px] font-bold text-[#9A7218] bg-[#FDF8EA] border border-[#E6CE8A] px-2 py-0.5 rounded-full">회원전용</span>
+        </div>
         <div>
           <label class="block text-xs font-bold text-stone-700 mb-1.5">성함</label>
           <input id="loginName" type="text" placeholder="성함을 입력하세요"
@@ -99,7 +135,21 @@
         <button onclick="handleLogin()" class="w-full btn-navy text-white font-extrabold py-3.5 rounded-xl shadow transition text-[15px]">
           클럽 입장하기
         </button>
-      </div>
+      </section>
+
+      <!-- 신규 입단 신청 안내 -->
+      <section class="bg-[#FDF8EA] rounded-2xl p-4 border border-[#E6CE8A] space-y-2.5">
+        <div class="flex items-center justify-between">
+          <h3 class="font-extrabold text-sm text-[#111E36]">⚽ 신규 회원 모집 안내</h3>
+          <span class="text-[10px] font-bold text-[#9A7218] bg-white border border-[#E6CE8A] px-2 py-0.5 rounded-full">입단 문의 환영</span>
+        </div>
+        <p class="text-xs text-stone-700 leading-relaxed">
+          무리한 경쟁보다 안전하고 품격 있는 경기를 지향합니다. 입단을 희망하시는 분은 아래 버튼을 눌러 신청서를 남겨주세요.
+        </p>
+        <button onclick="openApplyModal()" class="w-full btn-gold font-extrabold py-3 rounded-xl shadow-xs transition text-sm">
+          신규 입단 신청하기
+        </button>
+      </section>
     </main>
 
     <!-- 메인 콘텐츠 영역 (로그인 후) -->
@@ -255,4 +305,278 @@
       <button onclick="switchTab('chat')" class="nav-btn flex flex-col items-center text-stone-400 font-medium text-[10px] py-1 px-1" data-tab="chat">
         <span class="text-base leading-none mb-1">💬</span><span>단체대화</span>
       </button>
-      <button onclick="switchTab('members')" class="nav-btn flex flex-col items-center text-stone-400 font-medium text-[10px] py-1 px-1"
+      <button onclick="switchTab('members')" class="nav-btn flex flex-col items-center text-stone-400 font-medium text-[10px] py-1 px-1" data-tab="members">
+        <span class="text-base leading-none mb-1">👥</span><span>회원명단</span>
+      </button>
+      <button onclick="switchTab('results')" class="nav-btn flex flex-col items-center text-stone-400 font-medium text-[10px] py-1 px-1" data-tab="results">
+        <span class="text-base leading-none mb-1">🏆</span><span>경기결과</span>
+      </button>
+      <button onclick="switchTab('admin')" class="manager-only nav-btn hidden flex flex-col items-center text-stone-400 font-medium text-[10px] py-1 px-1" data-tab="admin">
+        <span class="text-base leading-none mb-1">🔐</span><span>관리자방</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Firebase 연동 스크립트 -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getFirestore, collection, addDoc, onSnapshot, query, orderBy, doc, updateDoc, setDoc, getDoc, deleteDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBAcoBPv2aw7C72kKijefkYYMJR3nJXFcA",
+      authDomain: "passion-fc.firebaseapp.com",
+      projectId: "passion-fc",
+      storageBucket: "passion-fc.firebasestorage.app",
+      messagingSenderId: "52576399302",
+      appId: "1:52576399302:web:7123fb7f93a7d75cfe8cc7",
+      measurementId: "G-MZWH1W3YVM"
+    };
+
+    const ADMIN_CODES = ['qsy145420'];
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    let currentUser = JSON.parse(localStorage.getItem('passion_user') || 'null');
+    let unsubs = [];
+    let latestMembers = [];
+
+    function isAdminCredential(name = '', phoneOrCode = '') {
+      const n = (name || '').trim();
+      const p = (phoneOrCode || '').trim();
+      return ADMIN_CODES.includes(n) || ADMIN_CODES.includes(p);
+    }
+
+    function normalizeAccountKey(name = '', phoneOrCode = '') {
+      const n = (name || '').trim();
+      const p = (phoneOrCode || '').trim();
+      if (ADMIN_CODES.includes(n)) return n;
+      if (ADMIN_CODES.includes(p)) return p;
+      return p.replace(/[^0-9]/g, '');
+    }
+
+    function buildPermissions(name, assignedRole, phoneOrCode = '') {
+      const cleanName = (name || '').trim();
+      const hasManager = isAdminCredential(cleanName, phoneOrCode) || assignedRole === '관리자';
+      const hasChairman = cleanName.includes('회장') || assignedRole === '회장';
+      const hasSecretary = cleanName.includes('총무') || assignedRole === '총무';
+      const hasCoach = cleanName.includes('감독') || cleanName.includes('코치') || assignedRole === '감독' || assignedRole === '코치';
+
+      let role = assignedRole === '관리자' && !hasManager ? '정회원' : (assignedRole || '정회원');
+      if (hasManager) {
+        role = '관리자';
+      } else if (!assignedRole) {
+        if (cleanName.includes('회장')) role = '회장';
+        else if (cleanName.includes('총무')) role = '총무';
+        else if (cleanName.includes('감독')) role = '감독';
+        else if (cleanName.includes('코치')) role = '코치';
+      }
+
+      return {
+        role,
+        isManager: hasManager,
+        canWriteNotice: hasManager || hasChairman || hasSecretary || hasCoach,
+        isStaff: hasManager || hasChairman || hasSecretary || hasCoach
+      };
+    }
+
+    function applyRoleVisibility() {
+      if (!currentUser) return;
+      document.getElementById('userNameDisplay').innerText = `${currentUser.name} · ${currentUser.role}`;
+
+      document.querySelectorAll('.notice-writer-only').forEach(el => {
+        el.classList.toggle('hidden', !currentUser.canWriteNotice);
+      });
+      document.querySelectorAll('.staff-only').forEach(el => {
+        el.classList.toggle('hidden', !currentUser.isStaff);
+      });
+      document.querySelectorAll('.manager-only').forEach(el => {
+        el.classList.toggle('hidden', !currentUser.isManager);
+      });
+    }
+
+    window.openApplyModal = async () => {
+      const name = prompt('신규 입단 신청자 성함을 입력하세요:');
+      if (!name) return;
+      const position = prompt('선호 포지션을 입력하세요 (예: FW, MF, DF, GK):', 'MF');
+      const rawPhone = prompt('연락 가능한 휴대전화 번호 (- 없이 입력):');
+      if (!rawPhone) return;
+      const phone = rawPhone.replace(/[^0-9]/g, '');
+      if (!phone) return alert('올바른 휴대전화 번호를 입력해 주세요.');
+
+      await addDoc(collection(db, 'applicants'), {
+        name: name.trim(),
+        position: (position || '미정').trim(),
+        phone,
+        createdAt: serverTimestamp()
+      });
+      alert('입단 신청이 접수되었습니다. 운영진 확인 후 연락드리겠습니다.');
+    };
+
+    window.handleLogin = async () => {
+      const rawName = document.getElementById('loginName').value.trim();
+      const rawPhone = document.getElementById('loginPhone').value.trim();
+      if (!rawName || !rawPhone) return alert('성함과 휴대전화 번호를 모두 입력해 주세요.');
+
+      const accountKey = normalizeAccountKey(rawName, rawPhone);
+      if (!accountKey) return alert('올바른 휴대전화 번호를 입력해 주세요.');
+
+      const displayName = ADMIN_CODES.includes(rawName) ? '관리자' : rawName;
+
+      const memberSnap = await getDoc(doc(db, 'members', accountKey));
+      const existingRole = memberSnap.exists() ? memberSnap.data().role : null;
+      const perms = buildPermissions(rawName, existingRole, rawPhone);
+
+      currentUser = { name: displayName, phone: accountKey, ...perms };
+      localStorage.setItem('passion_user', JSON.stringify(currentUser));
+
+      await setDoc(doc(db, 'members', accountKey), {
+        name: displayName,
+        phone: accountKey,
+        role: perms.role,
+        updatedAt: serverTimestamp()
+      }, { merge: true });
+
+      initAppUI();
+    };
+
+    window.handleLogout = () => {
+      if (!confirm('현재 화면에서 나가시겠습니까?')) return;
+      unsubs.forEach(fn => fn && fn());
+      unsubs = [];
+      localStorage.removeItem('passion_user');
+      currentUser = null;
+      location.reload();
+    };
+
+    function initAppUI() {
+      if (!currentUser) return;
+      const perms = buildPermissions(currentUser.name, currentUser.role, currentUser.phone);
+      currentUser = { ...currentUser, ...perms };
+      localStorage.setItem('passion_user', JSON.stringify(currentUser));
+
+      document.getElementById('loginScreen').classList.add('hidden');
+      document.getElementById('mainContent').classList.remove('hidden');
+      document.getElementById('bottomNav').classList.remove('hidden');
+      document.getElementById('userBadge').classList.remove('hidden');
+
+      applyRoleVisibility();
+      startListeners();
+    }
+
+    window.switchTab = (tabName) => {
+      if (tabName === 'admin' && !currentUser?.isManager) {
+        return alert('관리자 방은 지정된 관리자만 이용할 수 있습니다.');
+      }
+      ['home', 'schedule', 'chat', 'members', 'results', 'admin'].forEach(t => {
+        const sec = document.getElementById(`tab-${t}`);
+        if (sec) sec.classList.add('hidden');
+      });
+      const target = document.getElementById(`tab-${tabName}`);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        if (btn.dataset.tab === tabName) {
+          btn.classList.remove('text-stone-400', 'font-medium');
+          btn.classList.add('text-[#111E36]', 'font-extrabold');
+        } else {
+          btn.classList.add('text-stone-400', 'font-medium');
+          btn.classList.remove('text-[#111E36]', 'font-extrabold');
+        }
+      });
+    };
+
+    window.openNoticeModal = async () => {
+      if (!currentUser?.canWriteNotice) {
+        return alert('공지사항 작성은 회장·총무·감독·코치(및 관리자)만 가능합니다.');
+      }
+      const title = prompt('공지사항 제목을 입력하세요:');
+      if (!title) return;
+      const content = prompt('공지 내용을 입력하세요:');
+      await addDoc(collection(db, 'notices'), {
+        title: title.trim(),
+        content: (content || '').trim(),
+        author: `${currentUser.name} (${currentUser.role})`,
+        createdAt: serverTimestamp()
+      });
+    };
+
+    window.openMatchModal = async () => {
+      if (!currentUser?.isStaff) return alert('운영진만 일정을 등록할 수 있습니다.');
+      const date = prompt('경기 일시를 입력하세요 (예: 2026-12-20 (일) 오후 2시):');
+      if (!date) return;
+      const place = prompt('구장 및 상대팀을 입력하세요 (예: 효창운동장 / vs 서울시니어FC):');
+      await addDoc(collection(db, 'matches'), {
+        date: date.trim(),
+        place: (place || '미정').trim(),
+        votes: {},
+        createdAt: serverTimestamp()
+      });
+    };
+
+    window.voteMatch = async (matchId, status) => {
+      const matchRef = doc(db, 'matches', matchId);
+      await updateDoc(matchRef, {
+        [`votes.${currentUser.phone}`]: { name: currentUser.name, status }
+      });
+    };
+
+    window.sendChat = async () => {
+      const input = document.getElementById('chatInput');
+      const text = input.value.trim();
+      if (!text) return;
+      input.value = '';
+      await addDoc(collection(db, 'chats'), {
+        sender: currentUser.name,
+        role: currentUser.role,
+        phone: currentUser.phone,
+        text,
+        createdAt: serverTimestamp()
+      });
+    };
+
+    window.sendAdminChat = async () => {
+      if (!currentUser?.isManager) return alert('관리자 방 작성은 관리자만 가능합니다.');
+      const input = document.getElementById('adminInput');
+      const text = input.value.trim();
+      if (!text) return;
+      input.value = '';
+      await addDoc(collection(db, 'admin_room'), {
+        sender: currentUser.name,
+        role: currentUser.role,
+        phone: currentUser.phone,
+        text,
+        createdAt: serverTimestamp()
+      });
+    };
+
+    window.appointMemberRole = async () => {
+      if (!currentUser?.isManager) return alert('운영진 선임은 관리자만 가능합니다.');
+      const phone = document.getElementById('appointMemberSelect').value;
+      const newRole = document.getElementById('appointRoleSelect').value;
+      if (!phone) return alert('직책을 선임할 회원을 먼저 선택해 주세요.');
+
+      const target = latestMembers.find(m => m.phone === phone);
+      if (!target) return alert('선택한 회원 정보를 찾을 수 없습니다.');
+
+      const finalRole = (newRole === '정회원' && ADMIN_CODES.includes(phone)) ? '관리자' : newRole;
+
+      if (!confirm(`${target.name} (${phone}) 님을 '${finalRole}'(으)로 선임/변경하시겠습니까?`)) return;
+
+      await setDoc(doc(db, 'members', phone), {
+        role: finalRole,
+        updatedAt: serverTimestamp()
+      }, { merge: true });
+
+      await addDoc(collection(db, 'admin_room'), {
+        sender: currentUser.name,
+        role: currentUser.role,
+        phone: currentUser.phone,
+        text: `[운영진 선임] ${target.name} (${phone}) → ${finalRole} 선임 완료`,
+        createdAt: serverTimestamp()
+      });
+
+      if (phone === currentUser.phone) {
+        const updatedPerms = buildPermissions(currentUser.name, finalRole, currentUser.phone);
+        currentUser = { ...currentUser, ...updatedPerms };
+        localStorage.setItem('passion_user', JSON.stringify(currentUser));
