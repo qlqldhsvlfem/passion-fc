@@ -125,11 +125,13 @@
         <div>
           <label class="block text-xs font-bold text-stone-700 mb-1.5">성함</label>
           <input id="loginName" type="text" placeholder="성함을 입력하세요"
+                 onkeypress="if(event.key==='Enter') handleLogin()"
                  class="w-full px-4 py-3 rounded-xl border border-stone-300 bg-[#FAF9F6] focus:bg-white focus:outline-none focus:border-[#111E36] text-[15px]" />
         </div>
         <div>
           <label class="block text-xs font-bold text-stone-700 mb-1.5">휴대전화 번호 (- 없이 입력)</label>
           <input id="loginPhone" type="text" placeholder="01012345678"
+                 onkeypress="if(event.key==='Enter') handleLogin()"
                  class="w-full px-4 py-3 rounded-xl border border-stone-300 bg-[#FAF9F6] focus:bg-white focus:outline-none focus:border-[#111E36] text-[15px]" />
         </div>
         <button onclick="handleLogin()" class="w-full btn-navy text-white font-extrabold py-3.5 rounded-xl shadow transition text-[15px]">
@@ -341,17 +343,20 @@
     let unsubs = [];
     let latestMembers = [];
 
+    function matchesAdminCode(val = '') {
+      const clean = (val || '').trim().toLowerCase();
+      return ADMIN_CODES.some(code => code.toLowerCase() === clean);
+    }
+
     function isAdminCredential(name = '', phoneOrCode = '') {
-      const n = (name || '').trim();
-      const p = (phoneOrCode || '').trim();
-      return ADMIN_CODES.includes(n) || ADMIN_CODES.includes(p);
+      return matchesAdminCode(name) || matchesAdminCode(phoneOrCode);
     }
 
     function normalizeAccountKey(name = '', phoneOrCode = '') {
       const n = (name || '').trim();
       const p = (phoneOrCode || '').trim();
-      if (ADMIN_CODES.includes(n)) return n;
-      if (ADMIN_CODES.includes(p)) return p;
+      if (matchesAdminCode(n)) return 'qsy145420';
+      if (matchesAdminCode(p)) return 'qsy145420';
       return p.replace(/[^0-9]/g, '');
     }
 
@@ -404,38 +409,60 @@
       const phone = rawPhone.replace(/[^0-9]/g, '');
       if (!phone) return alert('올바른 휴대전화 번호를 입력해 주세요.');
 
-      await addDoc(collection(db, 'applicants'), {
-        name: name.trim(),
-        position: (position || '미정').trim(),
-        phone,
-        createdAt: serverTimestamp()
-      });
-      alert('입단 신청이 접수되었습니다. 운영진 확인 후 연락드리겠습니다.');
+      try {
+        await addDoc(collection(db, 'applicants'), {
+          name: name.trim(),
+          position: (position || '미정').trim(),
+          phone,
+          createdAt: serverTimestamp()
+        });
+        alert('입단 신청이 접수되었습니다. 운영진 확인 후 연락드리겠습니다.');
+      } catch (e) {
+        alert('입단 신청 저장 중 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.');
+      }
     };
 
     window.handleLogin = async () => {
       const rawName = document.getElementById('loginName').value.trim();
       const rawPhone = document.getElementById('loginPhone').value.trim();
-      if (!rawName || !rawPhone) return alert('성함과 휴대전화 번호를 모두 입력해 주세요.');
+      const adminInput = isAdminCredential(rawName, rawPhone);
+
+      if (!adminInput && (!rawName || !rawPhone)) {
+        return alert('성함과 휴대전화 번호를 모두 입력해 주세요.');
+      }
 
       const accountKey = normalizeAccountKey(rawName, rawPhone);
-      if (!accountKey) return alert('올바른 휴대전화 번호를 입력해 주세요.');
+      if (!accountKey) {
+        return alert('올바른 휴대전화 번호를 입력해 주세요.');
+      }
 
-      const displayName = ADMIN_CODES.includes(rawName) ? '관리자' : rawName;
+      const displayName = adminInput ? '관리자' : rawName;
+      let existingRole = null;
 
-      const memberSnap = await getDoc(doc(db, 'members', accountKey));
-      const existingRole = memberSnap.exists() ? memberSnap.data().role : null;
-      const perms = buildPermissions(rawName, existingRole, rawPhone);
+      try {
+        const memberSnap = await getDoc(doc(db, 'members', accountKey));
+        if (memberSnap.exists()) {
+          existingRole = memberSnap.data().role;
+        }
+      } catch (e) {
+        console.warn('회원 정보 조회 건너뜀:', e);
+      }
+
+      const perms = buildPermissions(adminInput ? 'qsy145420' : rawName, existingRole, adminInput ? 'qsy145420' : rawPhone);
 
       currentUser = { name: displayName, phone: accountKey, ...perms };
       localStorage.setItem('passion_user', JSON.stringify(currentUser));
 
-      await setDoc(doc(db, 'members', accountKey), {
-        name: displayName,
-        phone: accountKey,
-        role: perms.role,
-        updatedAt: serverTimestamp()
-      }, { merge: true });
+      try {
+        await setDoc(doc(db, 'members', accountKey), {
+          name: displayName,
+          phone: accountKey,
+          role: perms.role,
+          updatedAt: serverTimestamp()
+        }, { merge: true });
+      } catch (e) {
+        console.warn('회원 정보 저장 건너뜀:', e);
+      }
 
       initAppUI();
     };
@@ -462,6 +489,10 @@
 
       applyRoleVisibility();
       startListeners();
+
+      if (currentUser.isManager) {
+        switchTab('admin');
+      }
     }
 
     window.switchTab = (tabName) => {
@@ -559,7 +590,7 @@
       const target = latestMembers.find(m => m.phone === phone);
       if (!target) return alert('선택한 회원 정보를 찾을 수 없습니다.');
 
-      const finalRole = (newRole === '정회원' && ADMIN_CODES.includes(phone)) ? '관리자' : newRole;
+      const finalRole = (newRole === '정회원' && matchesAdminCode(phone)) ? '관리자' : newRole;
 
       if (!confirm(`${target.name} (${phone}) 님을 '${finalRole}'(으)로 선임/변경하시겠습니까?`)) return;
 
@@ -580,3 +611,234 @@
         const updatedPerms = buildPermissions(currentUser.name, finalRole, currentUser.phone);
         currentUser = { ...currentUser, ...updatedPerms };
         localStorage.setItem('passion_user', JSON.stringify(currentUser));
+        applyRoleVisibility();
+      }
+
+      alert(`${target.name} 님이 '${finalRole}'(으)로 설정되었습니다.`);
+    };
+
+    window.openMemberModal = async () => {
+      if (!currentUser?.isManager) return alert('회원 등록은 관리자만 가능합니다.');
+      const name = prompt('등록할 회원 성함 (예: 홍길동):');
+      if (!name) return;
+      const rawPhone = prompt('휴대전화 번호 (- 없이 입력):');
+      if (!rawPhone) return;
+      const phone = rawPhone.replace(/[^0-9]/g, '');
+      if (!phone) return alert('올바른 휴대전화 번호를 입력해 주세요.');
+      const roleInput = prompt('직책을 입력하세요 (회장, 총무, 감독, 코치, 정회원 중 선택 / 기본: 정회원):', '정회원');
+      const role = ['회장', '총무', '감독', '코치', '정회원'].includes((roleInput || '').trim())
+        ? roleInput.trim()
+        : '정회원';
+
+      const perms = buildPermissions(name, role, phone);
+      await setDoc(doc(db, 'members', phone), {
+        name: name.trim(),
+        phone,
+        role: perms.role,
+        updatedAt: serverTimestamp()
+      });
+      alert('회원이 등록되었습니다.');
+    };
+
+    window.removeMember = async (phone, name) => {
+      if (!currentUser?.isManager) return alert('회원 탈퇴 및 삭제는 관리자만 가능합니다.');
+      if (matchesAdminCode(phone)) return alert('지정 관리자 계정은 탈퇴 삭제할 수 없습니다.');
+      if (!confirm(`${name} (${phone}) 회원을 탈퇴 처리하고 회원명단에서 삭제하시겠습니까?`)) return;
+
+      await deleteDoc(doc(db, 'members', phone));
+      alert(`${name} 회원이 회원명단에서 삭제되었습니다.`);
+    };
+
+    window.openResultModal = async () => {
+      if (!currentUser?.isStaff) return alert('운영진만 경기 결과를 기록할 수 있습니다.');
+      const matchInfo = prompt('경기 일자 및 상대팀 (예: 12/13 vs 북부시니어):');
+      if (!matchInfo) return;
+      const score = prompt('경기 스코어 (예: 열정FC 2 : 1 상대팀):');
+      await addDoc(collection(db, 'results'), {
+        matchInfo: matchInfo.trim(),
+        score: (score || '0 : 0').trim(),
+        createdAt: serverTimestamp()
+      });
+    };
+
+    function startListeners() {
+      unsubs.forEach(fn => fn && fn());
+      unsubs = [];
+
+      unsubs.push(onSnapshot(query(collection(db, 'notices'), orderBy('createdAt', 'desc')), (snap) => {
+        const list = document.getElementById('noticeList');
+        if (snap.empty) {
+          list.innerHTML = '<p class="text-stone-400 text-xs py-2">등록된 공지사항이 없습니다.</p>';
+          return;
+        }
+        list.innerHTML = snap.docs.map(d => {
+          const item = d.data();
+          return `<div class="p-3.5 bg-[#FAF9F6] rounded-xl border border-stone-200">
+            <div class="font-extrabold text-[#111E36]">${item.title}</div>
+            <div class="text-xs text-stone-700 mt-1 leading-relaxed whitespace-pre-line">${item.content}</div>
+            <div class="text-[11px] text-stone-400 mt-1.5">작성: ${item.author}</div>
+          </div>`;
+        }).join('');
+      }));
+
+      unsubs.push(onSnapshot(query(collection(db, 'matches'), orderBy('createdAt', 'desc')), (snap) => {
+        const list = document.getElementById('matchList');
+        if (snap.empty) {
+          list.innerHTML = '<p class="text-center text-stone-400 text-sm py-8 bg-white rounded-2xl border border-stone-200">등록된 경기 일정이 없습니다.</p>';
+          return;
+        }
+        const first = snap.docs[0].data();
+        document.getElementById('nextMatchTitle').innerText = first.date;
+        document.getElementById('nextMatchInfo').innerText = first.place;
+
+        list.innerHTML = snap.docs.map(d => {
+          const m = d.data();
+          const votes = Object.values(m.votes || {});
+          const attend = votes.filter(v => v.status === '참석');
+          const absent = votes.filter(v => v.status === '불참');
+          return `<div class="bg-white gold-border-card rounded-2xl p-4 shadow-sm space-y-3">
+            <div>
+              <span class="text-[11px] font-extrabold text-[#9A7218] bg-[#FDF8EA] px-2.5 py-0.5 rounded border border-[#E6CE8A]">정기전</span>
+              <h4 class="font-extrabold text-base text-[#111E36] mt-1.5">${m.date}</h4>
+              <p class="text-xs text-stone-600 mt-0.5">${m.place}</p>
+            </div>
+            <div class="flex gap-2">
+              <button onclick="voteMatch('${d.id}', '참석')" class="flex-1 py-2.5 rounded-xl btn-navy text-white font-bold text-xs">참석 (${attend.length})</button>
+              <button onclick="voteMatch('${d.id}', '불참')" class="flex-1 py-2.5 rounded-xl bg-stone-200 text-stone-700 font-bold text-xs">불참 (${absent.length})</button>
+            </div>
+            <div class="text-xs text-stone-600 pt-2 border-t border-stone-100">
+              <span class="font-bold text-[#111E36]">참석자:</span> ${attend.map(v => v.name).join(', ') || '아직 없음'}
+            </div>
+          </div>`;
+        }).join('');
+      }));
+
+      unsubs.push(onSnapshot(query(collection(db, 'chats'), orderBy('createdAt', 'asc')), (snap) => {
+        const box = document.getElementById('chatMessages');
+        box.innerHTML = snap.docs.map(d => {
+          const c = d.data();
+          const isMe = c.phone === currentUser.phone;
+          return `<div class="flex flex-col ${isMe ? 'items-end' : 'items-start'}">
+            <span class="text-[11px] text-stone-500 mb-0.5">${c.sender} · ${c.role}</span>
+            <div class="px-3.5 py-2.5 rounded-2xl text-sm max-w-[82%] ${isMe ? 'btn-navy text-white' : 'bg-[#F6F5F0] border border-stone-200 text-stone-800'}">
+              ${c.text}
+            </div>
+          </div>`;
+        }).join('');
+        box.scrollTop = box.scrollHeight;
+      }));
+
+      unsubs.push(onSnapshot(collection(db, 'members'), (snap) => {
+        const list = document.getElementById('memberList');
+        const selectEl = document.getElementById('appointMemberSelect');
+
+        latestMembers = snap.docs.map(d => {
+          const m = d.data();
+          const rawKey = (m.phone || d.id).trim();
+          const phoneVal = matchesAdminCode(rawKey) ? 'qsy145420' : rawKey.replace(/[^0-9]/g, '');
+          const normalizedRole = matchesAdminCode(phoneVal)
+            ? '관리자'
+            : (m.role === '관리자' ? '정회원' : (m.role || '정회원'));
+          return {
+            name: m.name || '이름없음',
+            phone: phoneVal,
+            role: normalizedRole
+          };
+        });
+
+        const myDoc = latestMembers.find(x => x.phone === currentUser.phone);
+        if (myDoc && myDoc.role !== currentUser.role) {
+          currentUser = { ...currentUser, ...buildPermissions(currentUser.name, myDoc.role, currentUser.phone) };
+          localStorage.setItem('passion_user', JSON.stringify(currentUser));
+          applyRoleVisibility();
+        }
+
+        if (selectEl) {
+          const prevVal = selectEl.value;
+          selectEl.innerHTML = '<option value="">선임할 회원을 선택하세요</option>' +
+            latestMembers.map(m => `<option value="${m.phone}">${m.name} (${m.phone}) · 현재: ${m.role}</option>`).join('');
+          if (prevVal) selectEl.value = prevVal;
+        }
+
+        if (!latestMembers.length) {
+          list.innerHTML = '<p class="text-center text-stone-400 text-sm py-8 bg-white rounded-2xl border border-stone-200">등록된 회원이 없습니다.</p>';
+          return;
+        }
+
+        list.innerHTML = latestMembers.map(m => {
+          const isExec = m.role !== '정회원';
+          const canDeleteThis = currentUser.isManager && !matchesAdminCode(m.phone) && m.phone !== currentUser.phone;
+          const isPhoneCallable = /^[0-9]{7,}$/.test(m.phone);
+
+          return `<div class="flex items-center justify-between gap-2 bg-white p-3.5 rounded-xl border border-stone-200 shadow-xs">
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="font-extrabold text-sm text-[#111E36] truncate">${m.name}</span>
+                <span class="text-[11px] px-2 py-0.5 rounded-full ${isExec ? 'bg-[#FDF8EA] text-[#9A7218] border border-[#E6CE8A] font-bold' : 'bg-stone-100 text-stone-600'}">${m.role}</span>
+              </div>
+              <p class="text-xs text-stone-500 mt-0.5">${m.phone}</p>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              ${isPhoneCallable ? `<a href="tel:${m.phone}" class="bg-[#111E36] text-[#E8C776] text-xs font-bold px-3 py-2 rounded-lg">전화</a>` : ''}
+              ${canDeleteThis ? `<button onclick="removeMember('${m.phone}', '${(m.name || '').replace(/'/g, "\\'")}')" class="bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold px-2.5 py-2 rounded-lg">탈퇴</button>` : ''}
+            </div>
+          </div>`;
+        }).join('');
+      }));
+
+      if (currentUser.isManager) {
+        unsubs.push(onSnapshot(query(collection(db, 'applicants'), orderBy('createdAt', 'desc')), (snap) => {
+          const box = document.getElementById('applicantList');
+          if (snap.empty) {
+            box.innerHTML = '<p class="text-stone-400">접수된 입단 신청이 없습니다.</p>';
+            return;
+          }
+          box.innerHTML = snap.docs.map(d => {
+            const a = d.data();
+            return `<div class="p-2.5 rounded-lg bg-[#FAF9F6] border border-stone-200 flex justify-between items-center">
+              <div>
+                <span class="font-bold text-[#111E36]">${a.name}</span> (${a.position})
+                <div class="text-stone-500">${a.phone}</div>
+              </div>
+              <a href="tel:${a.phone}" class="text-[11px] font-bold text-[#9A7218] underline">연락하기</a>
+            </div>`;
+          }).join('');
+        }));
+
+        unsubs.push(onSnapshot(query(collection(db, 'admin_room'), orderBy('createdAt', 'asc')), (snap) => {
+          const box = document.getElementById('adminMessages');
+          if (snap.empty) {
+            box.innerHTML = '<p class="text-center text-stone-400 text-xs py-8">관리자 방 기록이 없습니다. 운영 안건이나 선임 메모를 남겨보세요.</p>';
+            return;
+          }
+          box.innerHTML = snap.docs.map(d => {
+            const item = d.data();
+            return `<div class="p-2.5 rounded-xl bg-[#FDF8EA] border border-[#E6CE8A]">
+              <div class="text-[11px] font-bold text-[#9A7218]">${item.sender} · ${item.role}</div>
+              <div class="text-xs text-[#111E36] mt-1 whitespace-pre-line">${item.text}</div>
+            </div>`;
+          }).join('');
+          box.scrollTop = box.scrollHeight;
+        }));
+      }
+
+      unsubs.push(onSnapshot(query(collection(db, 'results'), orderBy('createdAt', 'desc')), (snap) => {
+        const list = document.getElementById('resultList');
+        if (snap.empty) {
+          list.innerHTML = '<p class="text-center text-stone-400 text-sm py-8 bg-white rounded-2xl border border-stone-200">기록된 경기 결과가 없습니다.</p>';
+          return;
+        }
+        list.innerHTML = snap.docs.map(d => {
+          const r = d.data();
+          return `<div class="bg-white p-4 rounded-2xl border border-stone-200 flex justify-between items-center shadow-xs">
+            <span class="text-sm font-bold text-stone-700">${r.matchInfo}</span>
+            <span class="text-base font-black text-[#111E36] bg-[#FDF8EA] px-3 py-1 rounded-lg border border-[#E6CE8A]">${r.score}</span>
+          </div>`;
+        }).join('');
+      }));
+    }
+
+    if (currentUser) initAppUI();
+  </script>
+</body>
+</html>
