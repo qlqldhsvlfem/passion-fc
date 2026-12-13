@@ -31,14 +31,13 @@
       background: linear-gradient(135deg, #0B1528 0%, #152646 60%, #1E355E 100%);
       border-bottom: 1.5px solid rgba(214, 168, 67, 0.55);
     }
-    /* 경기장 관중석 + 잔디 + 금테 배경 */
     .stadium-banner {
       position: relative;
       background-color: #0B172E;
       background-image:
         linear-gradient(180deg,
-          rgba(8, 16, 33, 0.25) 0%,
-          rgba(9, 19, 39, 0.62) 52%,
+          rgba(8, 16, 33, 0.22) 0%,
+          rgba(9, 19, 39, 0.58) 54%,
           rgba(7, 14, 29, 0.94) 100%
         ),
         url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 440'%3E%3Cdefs%3E%3ClinearGradient id='sky' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%230b1936'/%3E%3Cstop offset='55%25' stop-color='%2319345e'/%3E%3Cstop offset='100%25' stop-color='%230c1a33'/%3E%3C/linearGradient%3E%3ClinearGradient id='pitch' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%231d5c46'/%3E%3Cstop offset='100%25' stop-color='%2310382b'/%3E%3C/linearGradient%3E%3CradialGradient id='lampL' cx='0.2' cy='0.14' r='0.35'%3E%3Cstop offset='0%25' stop-color='%23fff3c4' stop-opacity='0.65'/%3E%3Cstop offset='100%25' stop-color='%23fff3c4' stop-opacity='0'/%3E%3C/radialGradient%3E%3CradialGradient id='lampR' cx='0.8' cy='0.14' r='0.35'%3E%3Cstop offset='0%25' stop-color='%23fff3c4' stop-opacity='0.65'/%3E%3Cstop offset='100%25' stop-color='%23fff3c4' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='800' height='440' fill='url(%23sky)'/%3E%3Cg fill='%2329497a' opacity='0.55'%3E%3Cpath d='M0 110 Q400 75 800 110 L800 245 Q400 215 0 245 Z'/%3E%3C/g%3E%3Cg fill='%236fa8dc' opacity='0.22'%3E%3Crect x='30' y='125' width='740' height='4'/%3E%3Crect x='45' y='142' width='710' height='4'/%3E%3Crect x='60' y='159' width='680' height='4'/%3E%3Crect x='75' y='176' width='650' height='4'/%3E%3Crect x='90' y='193' width='620' height='4'/%3E%3Crect x='105' y='210' width='590' height='4'/%3E%3C/g%3E%3Cpath d='M0 242 Q400 212 800 242 L800 440 L0 440 Z' fill='url(%23pitch)'/%3E%3Cg stroke='%239be3c4' stroke-opacity='0.22' stroke-width='2' fill='none'%3E%3Cellipse cx='400' cy='325' rx='150' ry='42'/%3E%3Cpath d='M170 250 L630 250 L740 420 L60 420 Z'/%3E%3C/g%3E%3Crect width='800' height='440' fill='url(%23lampL)'/%3E%3Crect width='800' height='440' fill='url(%23lampR)'/%3E%3Crect x='14' y='14' width='772' height='412' rx='14' fill='none' stroke='%23e2b957' stroke-opacity='0.55' stroke-width='2.5'/%3E%3C/svg%3E");
@@ -66,17 +65,17 @@
   </style>
 </head>
 <body class="min-h-screen select-none">
-  <div id="app" class="max-w-md mx-auto min-h-screen bg-[#F5F0E4] shadow-2xl flex flex-col relative pb-20 border-x border-[#D7D0C0]">
+  <div id="app" class="max-w-md mx-auto min-h-screen bg-[#F5F0E4] shadow-2xl flex flex-col relative pb-16 border-x border-[#D7D0C0]">
 
-    <!-- 상단 헤더 -->
-    <header class="club-header text-white px-3 py-2 flex items-center justify-between sticky top-0 z-20">
-      <div class="flex items-center gap-2 min-w-0">
-        <div class="w-10 h-10 rounded-lg bg-[#0B1528] border border-[#D6A843]/80 flex items-center justify-center overflow-hidden shrink-0">
-          <img src="./logo.png" alt="PASSION FC 로고" class="w-full h-full object-contain scale-110"
+    <!-- 상단 헤더 (좌측 엠블럼 확대) -->
+    <header class="club-header text-white px-2.5 py-1.5 flex items-center justify-between sticky top-0 z-20">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-12 h-12 rounded-lg bg-[#0B1528] border border-[#D6A843]/80 flex items-center justify-center overflow-hidden shrink-0">
+          <img src="./logo.png" alt="PASSION FC 로고" class="w-full h-full object-cover scale-150"
                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
           <div class="hidden w-full h-full flex-col items-center justify-center text-center leading-none">
-            <span class="text-[9px] font-black text-[#F0CE7A]">PFC</span>
-            <span class="text-[7px] text-white/80 mt-0.5">2019</span>
+            <span class="text-[10px] font-black text-[#F0CE7A]">PFC</span>
+            <span class="text-[7.5px] text-white/80 mt-0.5">2019</span>
           </div>
         </div>
         <div class="min-w-0">
@@ -84,7 +83,7 @@
             <h1 class="font-extrabold text-[15px] tracking-tight text-white truncate">열정축구클럽</h1>
             <span class="text-[9px] font-extrabold text-[#F0CE7A] bg-[#243B66] border border-[#D6A843]/60 px-1.5 py-0.5 rounded shrink-0">EST. 2019</span>
           </div>
-          <p class="text-[10.5px] text-slate-300 truncate leading-tight mt-0.5">정통 축구클럽 회원 공간</p>
+          <p class="text-[10px] text-slate-300 truncate leading-tight mt-0.5">정통 축구클럽 회원 공간</p>
         </div>
       </div>
 
@@ -96,74 +95,74 @@
       </div>
     </header>
 
-    <!-- 첫 화면 (비로그인 시 / 경기장 배경 + 상단 엠블럼 / 55+ 및 11:11 삭제) -->
-    <main id="loginScreen" class="flex-1 px-3 pt-2.5 pb-2 space-y-2.5">
-      <section class="stadium-banner rounded-xl border-[1.5px] border-[#D6A843]/80 px-3 pt-2.5 pb-3 text-center text-white overflow-hidden">
-        <div class="w-24 h-24 mx-auto flex items-center justify-center">
-          <img src="./logo.png" alt="열정축구클럽 로고" class="w-full h-full object-contain scale-105 drop-shadow-[0_8px_14px_rgba(0,0,0,0.65)]"
+    <!-- 첫 화면 (중앙 엠블럼 확대 + 배경 적용 / 55+ 및 11:11 삭제) -->
+    <main id="loginScreen" class="flex-1 px-2.5 pt-2 pb-1.5 space-y-2">
+      <section class="stadium-banner rounded-xl border-[1.5px] border-[#D6A843]/80 px-2.5 pt-2 pb-2.5 text-center text-white overflow-hidden">
+        <div class="w-full h-28 mx-auto flex items-center justify-center overflow-hidden rounded-lg">
+          <img src="./logo.png" alt="열정축구클럽 로고" class="h-full w-auto max-w-full object-contain scale-125 drop-shadow-[0_8px_14px_rgba(0,0,0,0.75)]"
                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-          <div class="hidden w-20 h-22 rounded-xl bg-[#0B1528] border border-[#D6A843] flex-col items-center justify-center p-1.5">
+          <div class="hidden w-24 h-24 rounded-xl bg-[#0B1528] border border-[#D6A843] flex-col items-center justify-center p-1.5">
             <span class="text-[9px] font-bold tracking-widest text-[#F0CE7A]">EST. 2019</span>
             <span class="text-base font-black text-white mt-0.5 leading-tight">PASSION<br/>FC</span>
           </div>
         </div>
-        <h2 class="text-[15px] font-black tracking-tight text-[#F3D58D] mt-0.5 leading-snug drop-shadow">Passion Football Club</h2>
-        <p class="text-[11.5px] font-extrabold text-white mt-0.5 leading-snug drop-shadow">세월이 깊어진 품격, 그라운드의 열정</p>
-        <p class="text-[10px] text-slate-200 mt-0.5 leading-tight drop-shadow">건강과 우정, 정통 축구의 가치를 함께하는 열정축구클럽</p>
+        <h2 class="text-[14.5px] font-black tracking-tight text-[#F3D58D] mt-1 leading-tight drop-shadow">Passion Football Club</h2>
+        <p class="text-[11px] font-extrabold text-white mt-0.5 leading-tight drop-shadow">세월이 깊어진 품격, 그라운드의 열정</p>
+        <p class="text-[9.5px] text-slate-200 mt-0.5 leading-tight drop-shadow">건강과 우정, 정통 축구의 가치를 함께하는 열정축구클럽</p>
       </section>
 
       <!-- 3칸 요약 카드 -->
       <section class="grid grid-cols-3 gap-1.5 text-center">
-        <div class="bg-[#FFFDF8] rounded-lg py-2 px-1.5 border border-[#E3DEC9] shadow-2xs">
-          <div class="text-[11.5px] font-extrabold text-[#111E36] leading-tight">일요일 오후</div>
-          <div class="text-[9.5px] text-stone-500 mt-0.5 leading-tight">정기 매치 우선</div>
+        <div class="bg-[#FFFDF8] rounded-lg py-1.5 px-1 border border-[#E3DEC9]">
+          <div class="text-[11px] font-extrabold text-[#111E36] leading-tight">일요일 오후</div>
+          <div class="text-[9px] text-stone-500 mt-0.5 leading-tight">정기 매치 우선</div>
         </div>
-        <div class="bg-[#FFFDF8] rounded-lg py-2 px-1.5 border border-[#E3DEC9] shadow-2xs">
-          <div class="text-[11.5px] font-extrabold text-[#111E36] leading-tight">정통 매치</div>
-          <div class="text-[9.5px] text-stone-500 mt-0.5 leading-tight">품격 있는 룰</div>
+        <div class="bg-[#FFFDF8] rounded-lg py-1.5 px-1 border border-[#E3DEC9]">
+          <div class="text-[11px] font-extrabold text-[#111E36] leading-tight">정통 매치</div>
+          <div class="text-[9px] text-stone-500 mt-0.5 leading-tight">품격 있는 룰</div>
         </div>
-        <div class="bg-[#FFFDF8] rounded-lg py-2 px-1.5 border border-[#E3DEC9] shadow-2xs">
-          <div class="text-[11.5px] font-extrabold text-[#111E36] leading-tight">월 1~2회</div>
-          <div class="text-[9.5px] text-stone-500 mt-0.5 leading-tight">품격 교류전</div>
+        <div class="bg-[#FFFDF8] rounded-lg py-1.5 px-1 border border-[#E3DEC9]">
+          <div class="text-[11px] font-extrabold text-[#111E36] leading-tight">월 1~2회</div>
+          <div class="text-[9px] text-stone-500 mt-0.5 leading-tight">품격 교류전</div>
         </div>
       </section>
 
       <!-- 회원 입장 카드 -->
-      <section class="gold-card rounded-xl p-3 space-y-2">
+      <section class="gold-card rounded-xl p-2.5 space-y-1.5">
         <div class="flex items-center justify-between">
-          <h3 class="font-extrabold text-[14px] text-[#111E36]">회원 입장</h3>
-          <span class="text-[9.5px] font-bold text-[#9A7218] bg-[#FDF6E2] border border-[#E6CE8A] px-2 py-0.5 rounded-full">회원전용</span>
+          <h3 class="font-extrabold text-[13.5px] text-[#111E36]">회원 입장</h3>
+          <span class="text-[9px] font-bold text-[#9A7218] bg-[#FDF6E2] border border-[#E6CE8A] px-2 py-0.5 rounded-full">회원전용</span>
         </div>
         <div>
-          <label class="block text-[11px] font-bold text-stone-700 mb-1">성함</label>
+          <label class="block text-[10.5px] font-bold text-stone-700 mb-0.5">성함</label>
           <input id="loginName" type="text" placeholder="예: 홍길동 (회장·총무는 직책 포함)"
                  onkeypress="if(event.key==='Enter') handleLogin()"
-                 class="w-full px-3 py-2 rounded-lg border border-stone-300 bg-white focus:outline-none focus:border-[#111E36] text-xs" />
+                 class="w-full px-2.5 py-1.5 rounded-lg border border-stone-300 bg-white focus:outline-none focus:border-[#111E36] text-xs" />
         </div>
         <div>
-          <label class="block text-[11px] font-bold text-stone-700 mb-1">휴대전화 번호 (- 없이 입력)</label>
+          <label class="block text-[10.5px] font-bold text-stone-700 mb-0.5">휴대전화 번호 (- 없이 입력)</label>
           <input id="loginPhone" type="text" placeholder="예: 01012345678"
                  onkeypress="if(event.key==='Enter') handleLogin()"
-                 class="w-full px-3 py-2 rounded-lg border border-stone-300 bg-white focus:outline-none focus:border-[#111E36] text-xs" />
+                 class="w-full px-2.5 py-1.5 rounded-lg border border-stone-300 bg-white focus:outline-none focus:border-[#111E36] text-xs" />
         </div>
-        <button onclick="handleLogin()" class="w-full btn-navy text-white font-extrabold py-2.5 rounded-lg transition text-xs">
+        <button onclick="handleLogin()" class="w-full btn-navy text-white font-extrabold py-2 rounded-lg transition text-xs">
           클럽 입장하기
         </button>
-        <p class="text-[9.5px] text-stone-400 leading-tight pt-0.5">
+        <p class="text-[9px] text-stone-400 leading-tight">
           * 성함에 '회장', '총무', '감독', '코치'가 포함되거나 관리자 선임 시 운영진 메뉴가 활성화됩니다.
         </p>
       </section>
 
       <!-- 신규 회원 모집 안내 카드 -->
-      <section class="bg-[#FBF3DC] rounded-xl p-3 border border-[#E4CA82] space-y-1.5">
+      <section class="bg-[#FBF3DC] rounded-xl p-2.5 border border-[#E4CA82] space-y-1">
         <div class="flex items-center justify-between">
-          <h3 class="font-extrabold text-[12.5px] text-[#111E36]">⚽ 신규 회원 모집 안내</h3>
-          <span class="text-[9.5px] font-bold text-[#9A7218] bg-[#FFFDF7] border border-[#E4CA82] px-2 py-0.5 rounded-full">입단 문의 환영</span>
+          <h3 class="font-extrabold text-[12px] text-[#111E36]">⚽ 신규 회원 모집 안내</h3>
+          <span class="text-[9px] font-bold text-[#9A7218] bg-[#FFFDF7] border border-[#E4CA82] px-2 py-0.5 rounded-full">입단 문의 환영</span>
         </div>
-        <p class="text-[10.5px] text-stone-700 leading-snug">
+        <p class="text-[10px] text-stone-700 leading-snug">
           무리한 경쟁보다 안전하고 품격 있는 경기를 지향합니다. 입단을 희망하시는 분은 아래 버튼을 눌러 신청서를 남겨주세요.
         </p>
-        <button onclick="openApplyModal()" class="w-full btn-gold font-extrabold py-2 rounded-lg transition text-xs mt-0.5">
+        <button onclick="openApplyModal()" class="w-full btn-gold font-extrabold py-1.5 rounded-lg transition text-xs">
           신규 입단 신청하기
         </button>
       </section>
