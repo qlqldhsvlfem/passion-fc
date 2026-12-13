@@ -15,158 +15,728 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     :root {
-      --navy-deep: #111E36;
-      --navy-mid: #1B2E52;
-      --gold-main: #D4A843;
-      --gold-light: #E8C776;
-      --bg-paper: #F6F5F0;
+      --navy-deep: #0F1D37;
+      --navy-mid: #1A2F54;
+      --gold-main: #D6A843;
+      --gold-light: #F0CE7A;
+      --bg-paper: #F4EFE3;
     }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
-      background-color: #E5E2D9;
+      background-color: #DFD9CA;
       color: #1A202C;
       letter-spacing: -0.015em;
     }
     .club-header {
-      background: linear-gradient(135deg, #0D172A 0%, #172847 65%, #1F355E 100%);
-      border-bottom: 2px solid rgba(212, 168, 67, 0.55);
+      background: linear-gradient(135deg, #0B1528 0%, #152646 60%, #1E355E 100%);
+      border-bottom: 1.5px solid rgba(214, 168, 67, 0.55);
     }
-    .stadium-banner {
+    /* 사진 속 스타디움 야간 조명 + 금테 프레임 컨셉 */
+    .stadium-showcase {
+      position: relative;
       background:
-        linear-gradient(180deg, rgba(9, 17, 33, 0.52) 0%, rgba(12, 23, 44, 0.82) 68%, rgba(9, 17, 33, 0.96) 100%),
-        repeating-linear-gradient(90deg, rgba(255,255,255,0.035) 0px, rgba(255,255,255,0.035) 2px, transparent 2px, transparent 26px),
-        radial-gradient(circle at 50% 25%, rgba(212, 168, 67, 0.18), transparent 62%),
-        linear-gradient(135deg, #0F1D36 0%, #1B3254 50%, #0C172B 100%);
+        linear-gradient(180deg,
+          rgba(7, 15, 31, 0.32) 0%,
+          rgba(10, 20, 41, 0.68) 54%,
+          rgba(7, 14, 29, 0.95) 100%
+        ),
+        radial-gradient(ellipse at 50% 18%, rgba(240, 206, 122, 0.28) 0%, rgba(36, 72, 126, 0.35) 42%, rgba(9, 18, 36, 0.92) 85%),
+        repeating-linear-gradient(90deg,
+          rgba(255, 255, 255, 0.04) 0px,
+          rgba(255, 255, 255, 0.04) 1px,
+          transparent 1px,
+          transparent 14px
+        ),
+        linear-gradient(180deg, #162B4F 0%, #0E1D38 55%, #081122 100%);
+      box-shadow:
+        inset 0 0 0 1px rgba(240, 206, 122, 0.45),
+        0 10px 22px rgba(10, 18, 34, 0.22);
     }
-    .gold-border-card {
-      border: 1px solid rgba(212, 168, 67, 0.35);
+    .stadium-showcase::before,
+    .stadium-showcase::after {
+      content: "";
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      border-color: #E5BE63;
+      pointer-events: none;
+    }
+    .stadium-showcase::before {
+      top: 7px;
+      left: 7px;
+      border-top: 2px solid;
+      border-left: 2px solid;
+      border-top-left-radius: 6px;
+    }
+    .stadium-showcase::after {
+      top: 7px;
+      right: 7px;
+      border-top: 2px solid;
+      border-right: 2px solid;
+      border-top-right-radius: 6px;
+    }
+    .gold-card {
+      background: #FFFDF8;
+      border: 1px solid rgba(214, 168, 67, 0.42);
+      box-shadow: 0 2px 8px rgba(17, 30, 54, 0.04);
     }
     .btn-gold {
-      background: linear-gradient(180deg, #DFB552 0%, #C5962E 100%);
-      color: #0F1A2E;
+      background: linear-gradient(180deg, #E3BA56 0%, #C4942B 100%);
+      color: #111E36;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
     }
     .btn-gold:hover {
-      background: linear-gradient(180deg, #E7C063 0%, #B88923 100%);
+      background: linear-gradient(180deg, #ECC566 0%, #B68621 100%);
     }
     .btn-navy {
-      background: linear-gradient(180deg, #1A2D4F 0%, #101C33 100%);
+      background: linear-gradient(180deg, #182C4E 0%, #0E1A30 100%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
     }
   </style>
 </head>
 <body class="min-h-screen select-none">
-  <div id="app" class="max-w-md mx-auto min-h-screen bg-[#F6F5F0] shadow-2xl flex flex-col relative pb-24 border-x border-[#D8D2C5]">
+  <div id="app" class="max-w-md mx-auto min-h-screen bg-[#F4EFE3] shadow-2xl flex flex-col relative pb-20 border-x border-[#D7D0C0]">
 
     <!-- 상단 헤더 -->
-    <header class="club-header text-white px-3.5 py-2.5 flex items-center justify-between sticky top-0 z-20 shadow-md">
-      <div class="flex items-center gap-2.5 min-w-0">
-        <div class="w-11 h-11 rounded-xl bg-[#0D172A] border border-[#D4A843]/80 flex items-center justify-center overflow-hidden shrink-0 shadow-sm">
+    <header class="club-header text-white px-3 py-2 flex items-center justify-between sticky top-0 z-20">
+      <div class="flex items-center gap-2 min-w-0">
+        <div class="w-10 h-10 rounded-lg bg-[#0B1528] border border-[#D6A843]/80 flex items-center justify-center overflow-hidden shrink-0">
           <img src="./logo.png" alt="PASSION FC 로고" class="w-full h-full object-contain scale-110"
                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
           <div class="hidden w-full h-full flex-col items-center justify-center text-center leading-none">
-            <span class="text-[10px] font-black text-[#E8C776]">PFC</span>
-            <span class="text-[8px] text-white/80 mt-0.5">2019</span>
+            <span class="text-[9px] font-black text-[#F0CE7A]">PFC</span>
+            <span class="text-[7px] text-white/80 mt-0.5">2019</span>
           </div>
         </div>
         <div class="min-w-0">
           <div class="flex items-center gap-1.5">
             <h1 class="font-extrabold text-[15px] tracking-tight text-white truncate">열정축구클럽</h1>
-            <span class="text-[10px] font-extrabold text-[#E8C776] bg-white/10 border border-[#D4A843]/40 px-1.5 py-0.5 rounded shrink-0">EST. 2019</span>
+            <span class="text-[9px] font-extrabold text-[#F0CE7A] bg-[#243B66] border border-[#D6A843]/60 px-1.5 py-0.5 rounded shrink-0">EST. 2019</span>
           </div>
-          <p class="text-[11px] text-slate-300 truncate">정통 축구클럽 회원 공간</p>
+          <p class="text-[10.5px] text-slate-300 truncate leading-tight mt-0.5">정통 축구클럽 회원 공간</p>
         </div>
       </div>
 
-      <div id="userBadge" class="hidden flex items-center gap-1.5 shrink-0 ml-2">
-        <span id="userNameDisplay" class="inline-block text-[11px] font-bold bg-white/10 text-[#E8C776] px-2.5 py-1 rounded-full border border-[#D4A843]/40 max-w-[120px] truncate"></span>
-        <button onclick="handleLogout()" class="text-[11px] font-bold bg-white/10 hover:bg-white/20 text-slate-200 px-2 py-1 rounded-full border border-white/15">
+      <div id="userBadge" class="hidden flex items-center gap-1 shrink-0 ml-1.5">
+        <span id="userNameDisplay" class="inline-block text-[10.5px] font-bold bg-white/10 text-[#F0CE7A] px-2 py-0.5 rounded-full border border-[#D6A843]/40 max-w-[115px] truncate"></span>
+        <button onclick="handleLogout()" class="text-[10.5px] font-bold bg-white/10 hover:bg-white/20 text-slate-200 px-2 py-0.5 rounded-full border border-white/15">
           나가기
         </button>
       </div>
     </header>
 
     <!-- 사진 레이아웃 기반 첫 화면 (비로그인 시 / 55+ 및 11:11 제거) -->
-    <main id="loginScreen" class="flex-1 p-3.5 space-y-3">
-      <!-- 상단 경기장 배너 & 중앙 엠블럼 -->
-      <section class="stadium-banner rounded-2xl border-2 border-[#D4A843]/75 px-4 py-4 text-center text-white shadow-lg relative overflow-hidden">
-        <div class="w-28 h-32 mx-auto flex items-center justify-center">
-          <img src="./logo.png" alt="열정축구클럽 로고" class="w-full h-full object-contain scale-105 drop-shadow-[0_10px_18px_rgba(0,0,0,0.6)]"
+    <main id="loginScreen" class="flex-1 px-3 pt-2.5 pb-2 space-y-2.5">
+      <!-- 상단 경기장 배너 -->
+      <section class="stadium-showcase rounded-xl border-[1.5px] border-[#D6A843]/80 px-3 pt-2.5 pb-3 text-center text-white overflow-hidden">
+        <div class="w-24 h-24 mx-auto flex items-center justify-center">
+          <img src="./logo.png" alt="열정축구클럽 로고" class="w-full h-full object-contain scale-105 drop-shadow-[0_8px_14px_rgba(0,0,0,0.65)]"
                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-          <div class="hidden w-24 h-28 rounded-2xl bg-[#0D172A] border border-[#D4A843] flex-col items-center justify-center p-2">
-            <span class="text-[10px] font-bold tracking-widest text-[#E8C776]">EST. 2019</span>
-            <span class="text-lg font-black text-white mt-1 leading-tight">PASSION<br/>FC</span>
+          <div class="hidden w-20 h-22 rounded-xl bg-[#0B1528] border border-[#D6A843] flex-col items-center justify-center p-1.5">
+            <span class="text-[9px] font-bold tracking-widest text-[#F0CE7A]">EST. 2019</span>
+            <span class="text-base font-black text-white mt-0.5 leading-tight">PASSION<br/>FC</span>
           </div>
         </div>
-        <h2 class="text-base font-black tracking-tight text-[#F3D58D] mt-1">Passion Football Club</h2>
-        <p class="text-xs font-bold text-white mt-0.5">세월이 깊어진 품격, 그라운드의 열정</p>
-        <p class="text-[11px] text-slate-200 mt-0.5">건강과 우정, 정통 축구의 가치를 함께하는 열정축구클럽</p>
+        <h2 class="text-[15px] font-black tracking-tight text-[#F3D58D] mt-0.5 leading-snug">Passion Football Club</h2>
+        <p class="text-[11.5px] font-extrabold text-white mt-0.5 leading-snug">세월이 깊어진 품격, 그라운드의 열정</p>
+        <p class="text-[10px] text-slate-200/95 mt-0.5 leading-tight">건강과 우정, 정통 축구의 가치를 함께하는 열정축구클럽</p>
       </section>
 
       <!-- 3칸 요약 카드 -->
-      <section class="grid grid-cols-3 gap-2 text-center">
-        <div class="bg-white rounded-xl py-2.5 px-2 border border-stone-200 shadow-2xs">
-          <div class="text-xs font-extrabold text-[#111E36]">일요일 오후</div>
-          <div class="text-[10px] text-stone-500 mt-0.5">정기 매치 우선</div>
+      <section class="grid grid-cols-3 gap-1.5 text-center">
+        <div class="bg-[#FFFDF8] rounded-lg py-2 px-1.5 border border-[#E3DEC9] shadow-2xs">
+          <div class="text-[11.5px] font-extrabold text-[#111E36] leading-tight">일요일 오후</div>
+          <div class="text-[9.5px] text-stone-500 mt-0.5 leading-tight">정기 매치 우선</div>
         </div>
-        <div class="bg-white rounded-xl py-2.5 px-2 border border-stone-200 shadow-2xs">
-          <div class="text-xs font-extrabold text-[#111E36]">정통 매치</div>
-          <div class="text-[10px] text-stone-500 mt-0.5">품격 있는 룰</div>
+        <div class="bg-[#FFFDF8] rounded-lg py-2 px-1.5 border border-[#E3DEC9] shadow-2xs">
+          <div class="text-[11.5px] font-extrabold text-[#111E36] leading-tight">정통 매치</div>
+          <div class="text-[9.5px] text-stone-500 mt-0.5 leading-tight">품격 있는 룰</div>
         </div>
-        <div class="bg-white rounded-xl py-2.5 px-2 border border-stone-200 shadow-2xs">
-          <div class="text-xs font-extrabold text-[#111E36]">월 1~2회</div>
-          <div class="text-[10px] text-stone-500 mt-0.5">품격 교류전</div>
+        <div class="bg-[#FFFDF8] rounded-lg py-2 px-1.5 border border-[#E3DEC9] shadow-2xs">
+          <div class="text-[11.5px] font-extrabold text-[#111E36] leading-tight">월 1~2회</div>
+          <div class="text-[9.5px] text-stone-500 mt-0.5 leading-tight">품격 교류전</div>
         </div>
       </section>
 
       <!-- 회원 입장 카드 -->
-      <section class="bg-white rounded-2xl p-4 shadow-sm gold-border-card space-y-3">
+      <section class="gold-card rounded-xl p-3 space-y-2">
         <div class="flex items-center justify-between">
-          <h3 class="font-extrabold text-[15px] text-[#111E36]">회원 입장</h3>
-          <span class="text-[10px] font-bold text-[#9A7218] bg-[#FDF8EA] border border-[#E6CE8A] px-2 py-0.5 rounded-full">회원전용</span>
+          <h3 class="font-extrabold text-[14px] text-[#111E36]">회원 입장</h3>
+          <span class="text-[9.5px] font-bold text-[#9A7218] bg-[#FDF6E2] border border-[#E6CE8A] px-2 py-0.5 rounded-full">회원전용</span>
         </div>
         <div>
-          <label class="block text-xs font-bold text-stone-700 mb-1">성함</label>
+          <label class="block text-[11px] font-bold text-stone-700 mb-1">성함</label>
           <input id="loginName" type="text" placeholder="예: 홍길동 (회장·총무는 직책 포함)"
                  onkeypress="if(event.key==='Enter') handleLogin()"
-                 class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-[#FAF9F6] focus:bg-white focus:outline-none focus:border-[#111E36] text-sm" />
+                 class="w-full px-3 py-2 rounded-lg border border-stone-300 bg-white focus:outline-none focus:border-[#111E36] text-xs" />
         </div>
         <div>
-          <label class="block text-xs font-bold text-stone-700 mb-1">휴대전화 번호 (- 없이 입력)</label>
+          <label class="block text-[11px] font-bold text-stone-700 mb-1">휴대전화 번호 (- 없이 입력)</label>
           <input id="loginPhone" type="text" placeholder="예: 01012345678"
                  onkeypress="if(event.key==='Enter') handleLogin()"
-                 class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-[#FAF9F6] focus:bg-white focus:outline-none focus:border-[#111E36] text-sm" />
+                 class="w-full px-3 py-2 rounded-lg border border-stone-300 bg-white focus:outline-none focus:border-[#111E36] text-xs" />
         </div>
-        <button onclick="handleLogin()" class="w-full btn-navy text-white font-extrabold py-3 rounded-xl shadow transition text-sm">
+        <button onclick="handleLogin()" class="w-full btn-navy text-white font-extrabold py-2.5 rounded-lg transition text-xs">
           클럽 입장하기
         </button>
-        <p class="text-[11px] text-stone-400 leading-snug">
+        <p class="text-[9.5px] text-stone-400 leading-tight pt-0.5">
           * 성함에 '회장', '총무', '감독', '코치'가 포함되거나 관리자 선임 시 운영진 메뉴가 활성화됩니다.
         </p>
       </section>
 
       <!-- 신규 회원 모집 안내 카드 -->
-      <section class="bg-[#FDF8EA] rounded-2xl p-3.5 border border-[#E6CE8A] space-y-2">
+      <section class="bg-[#FBF3DC] rounded-xl p-3 border border-[#E4CA82] space-y-1.5">
         <div class="flex items-center justify-between">
-          <h3 class="font-extrabold text-sm text-[#111E36]">⚽ 신규 회원 모집 안내</h3>
-          <span class="text-[10px] font-bold text-[#9A7218] bg-white border border-[#E6CE8A] px-2 py-0.5 rounded-full">입단 문의 환영</span>
+          <h3 class="font-extrabold text-[12.5px] text-[#111E36]">⚽ 신규 회원 모집 안내</h3>
+          <span class="text-[9.5px] font-bold text-[#9A7218] bg-[#FFFDF7] border border-[#E4CA82] px-2 py-0.5 rounded-full">입단 문의 환영</span>
         </div>
-        <p class="text-xs text-stone-700 leading-relaxed">
+        <p class="text-[10.5px] text-stone-700 leading-snug">
           무리한 경쟁보다 안전하고 품격 있는 경기를 지향합니다. 입단을 희망하시는 분은 아래 버튼을 눌러 신청서를 남겨주세요.
         </p>
-        <button onclick="openApplyModal()" class="w-full btn-gold font-extrabold py-2.5 rounded-xl shadow-xs transition text-sm">
+        <button onclick="openApplyModal()" class="w-full btn-gold font-extrabold py-2 rounded-lg transition text-xs mt-0.5">
           신규 입단 신청하기
         </button>
       </section>
     </main>
 
     <!-- 메인 콘텐츠 영역 (로그인 후) -->
-    <main id="mainContent" class="hidden flex-1 p-4 space-y-4 overflow-y-auto">
+    <main id="mainContent" class="hidden flex-1 p-3.5 space-y-3.5 overflow-y-auto">
 
       <!-- 탭 1: 홈 / 다음 경기 & 공지 -->
-      <section id="tab-home" class="space-y-4">
-        <div class="club-header text-white p-5 rounded-2xl shadow-md">
-          <div class="flex justify-between items-center mb-2">
-            <span class="text-[11px] btn-gold font-black px-2.5 py-0.5 rounded-md">NEXT MATCH</span>
-            <span class="text-xs text-[#E8C776] font-semibold">정식 매치</span>
+      <section id="tab-home" class="space-y-3.5">
+        <div class="club-header text-white p-4 rounded-2xl shadow-md">
+          <div class="flex justify-between items-center mb-1.5">
+            <span class="text-[10px] btn-gold font-black px-2 py-0.5 rounded">NEXT MATCH</span>
+            <span class="text-[11px] text-[#F0CE7A] font-semibold">정식 매치</span>
           </div>
-          <h3 id="nextMatchTitle" class="font-extrabold text-lg text-white">등록된 다음 경기가 없습니다</h3>
-          <p id="nextMatchInfo" class="text-xs text-slate-300 mt-1
+          <h3 id="nextMatchTitle" class="font-extrabold text-base text-white">등록된 다음 경기가 없습니다</h3>
+          <p id="nextMatchInfo" class="text-xs text-slate-300 mt-1">일요일 오후 경기 우선 · 월 1~2회 교류전</p>
+        </div>
+
+        <div class="gold-card rounded-2xl p-3.5">
+          <div class="flex justify-between items-center mb-2.5 pb-2 border-b border-stone-100">
+            <div>
+              <h3 class="font-extrabold text-sm text-[#111E36]">📢 클럽 공지사항</h3>
+              <p class="text-[10.5px] text-stone-400">공지 작성: 회장·총무·감독·코치(및 관리자)</p>
+            </div>
+            <button onclick="openNoticeModal()" class="notice-writer-only hidden text-[11px] btn-navy text-white font-bold px-2.5 py-1 rounded-lg">+ 공지 등록</button>
+          </div>
+          <div id="noticeList" class="space-y-2 text-sm">
+            <p class="text-stone-400 text-xs py-2">등록된 공지사항이 없습니다.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 탭 2: 경기 일정 및 참석 투표 (한눈에 보기) -->
+      <section id="tab-schedule" class="hidden space-y-3.5">
+        <div class="flex justify-between items-center">
+          <div>
+            <h2 class="font-extrabold text-base text-[#111E36]">📅 경기 일정 & 참석 투표</h2>
+            <p class="text-[10.5px] text-stone-400">일정별 참석·불참 인원과 명단을 한눈에 확인하세요.</p>
+          </div>
+          <button onclick="openMatchModal()" class="staff-only hidden text-xs btn-navy text-white font-bold px-3 py-1.5 rounded-xl">+ 일정 등록</button>
+        </div>
+        <div id="matchList" class="space-y-3"></div>
+      </section>
+
+      <!-- 탭 3: 실시간 단체 대화방 -->
+      <section id="tab-chat" class="hidden flex flex-col h-[calc(100vh-145px)]">
+        <div class="flex items-center justify-between mb-2">
+          <h2 class="font-extrabold text-base text-[#111E36]">💬 회원 단체 대화방</h2>
+          <span class="text-[10.5px] font-bold text-stone-500 bg-[#FFFDF8] px-2.5 py-0.5 rounded-full border border-stone-200">전체 회원 자유 대화</span>
+        </div>
+        <div id="chatMessages" class="flex-1 bg-[#FFFDF8] rounded-2xl p-3 overflow-y-auto space-y-2 border border-stone-200 shadow-inner"></div>
+        <div class="mt-2 flex gap-2">
+          <input id="chatInput" type="text" placeholder="회원님들과 자유롭게 인사를 나누세요..."
+                 onkeypress="if(event.key==='Enter') sendChat()"
+                 class="flex-1 px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-xs focus:outline-none focus:border-[#111E36]" />
+          <button onclick="sendChat()" class="btn-navy text-white font-bold px-3.5 py-2.5 rounded-xl text-xs shrink-0">전송</button>
+        </div>
+      </section>
+
+      <!-- 탭 4: 사진첩 (이미지 업로드 방) -->
+      <section id="tab-photos" class="hidden space-y-3.5">
+        <div>
+          <h2 class="font-extrabold text-base text-[#111E36]">📷 클럽 사진첩</h2>
+          <p class="text-[10.5px] text-stone-400">경기 사진과 모임 추억을 회원들과 함께 공유하세요.</p>
+        </div>
+
+        <div class="gold-card rounded-2xl p-3 space-y-2">
+          <label for="photoFileInput" class="block w-full cursor-pointer bg-[#FAF7EE] hover:bg-stone-100 border border-dashed border-[#D6A843] rounded-xl px-3 py-2 text-center text-xs font-bold text-[#111E36]">
+            🖼️ 사진 선택하기 (갤러리 / 카메라)
+          </label>
+          <input id="photoFileInput" type="file" accept="image/*" class="hidden" onchange="previewSelectedPhoto(event)" />
+          <div id="photoPreviewWrap" class="hidden relative rounded-xl overflow-hidden border border-stone-200 bg-stone-50">
+            <img id="photoPreviewImg" src="" alt="미리보기" class="w-full max-h-52 object-contain mx-auto" />
+            <button type="button" onclick="clearSelectedPhoto()" class="absolute top-2 right-2 bg-black/70 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">취소</button>
+          </div>
+          <div class="flex gap-2">
+            <input id="photoCaptionInput" type="text" placeholder="사진 설명 입력 (예: 일요 정기전 단체사진)"
+                   onkeypress="if(event.key==='Enter') uploadClubPhoto()"
+                   class="flex-1 px-3 py-2 rounded-xl border border-stone-300 bg-white text-xs focus:outline-none focus:border-[#111E36]" />
+            <button id="photoUploadBtn" onclick="uploadClubPhoto()" class="btn-navy text-white font-extrabold px-3.5 py-2 rounded-xl text-xs shrink-0">사진 올리기</button>
+          </div>
+        </div>
+
+        <div id="photoList" class="space-y-3"></div>
+      </section>
+
+      <!-- 탭 5: 회원 명단 & 입단 신청 현황 -->
+      <section id="tab-members" class="hidden space-y-3.5">
+        <div class="flex justify-between items-center">
+          <div>
+            <h2 class="font-extrabold text-base text-[#111E36]">👥 회원 명단</h2>
+            <p class="text-[10.5px] text-stone-400">관리자는 회원 등록 및 탈퇴(삭제) 정리를 진행할 수 있습니다.</p>
+          </div>
+          <button onclick="openMemberModal()" class="manager-only hidden text-xs btn-navy text-white font-bold px-3 py-1.5 rounded-xl">+ 회원 등록</button>
+        </div>
+        <div id="memberList" class="space-y-2"></div>
+
+        <div id="applicantSection" class="manager-only hidden gold-card rounded-2xl p-3.5 space-y-2">
+          <div class="flex items-center justify-between">
+            <h3 class="font-extrabold text-xs text-[#111E36]">📝 신규 입단 신청자 (관리자 확인·삭제)</h3>
+            <span class="text-[10px] font-bold text-[#9A7218]">관리자 전용</span>
+          </div>
+          <div id="applicantList" class="space-y-2 text-xs">
+            <p class="text-stone-400">접수된 입단 신청이 없습니다.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 탭 6: 경기 결과 스코어보드 -->
+      <section id="tab-results" class="hidden space-y-3.5">
+        <div class="flex justify-between items-center">
+          <div>
+            <h2 class="font-extrabold text-base text-[#111E36]">🏆 경기 결과 스코어보드</h2>
+            <p class="text-[10.5px] text-stone-400">열정FC vs 상대팀 · 경기결과 · MOM · 비고</p>
+          </div>
+          <button onclick="openResultModal()" class="staff-only hidden text-xs btn-navy text-white font-bold px-3 py-1.5 rounded-xl">+ 결과 기록</button>
+        </div>
+        <div id="resultList" class="space-y-3"></div>
+      </section>
+
+      <!-- 탭 7: 핸드폰 전용 관리자 방 -->
+      <section id="tab-admin" class="hidden space-y-3">
+        <div class="club-header text-white p-3.5 rounded-2xl shadow-sm">
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] btn-gold font-black px-2 py-0.5 rounded">ADMIN ROOM</span>
+            <span class="text-[10.5px] text-[#F0CE7A] font-semibold">관리자 주도 운영</span>
+          </div>
+          <h2 class="font-extrabold text-sm mt-1">🔐 관리자 방</h2>
+          <p class="text-[10.5px] text-slate-300 mt-0.5">운영진 선임, 회원·입단신청 정리, 각 방 게시물 삭제 권한을 관리하세요.</p>
+        </div>
+
+        <div class="gold-card rounded-2xl p-3 space-y-2">
+          <div class="flex items-center justify-between">
+            <h3 class="font-extrabold text-xs text-[#111E36]">🎖️ 운영진 선임 (회장 · 총무 · 감독 · 코치)</h3>
+            <span class="text-[10px] font-bold text-[#9A7218]">관리자 전용</span>
+          </div>
+          <select id="appointMemberSelect" class="w-full px-3 py-2 rounded-xl border border-stone-300 bg-white text-xs font-bold text-[#111E36] focus:outline-none focus:border-[#111E36]">
+            <option value="">선임할 회원을 선택하세요</option>
+          </select>
+          <div class="flex gap-2">
+            <select id="appointRoleSelect" class="flex-1 px-3 py-2 rounded-xl border border-stone-300 bg-white text-xs font-bold text-[#111E36] focus:outline-none focus:border-[#111E36]">
+              <option value="회장">회장</option>
+              <option value="총무">총무</option>
+              <option value="감독">감독</option>
+              <option value="코치">코치</option>
+              <option value="정회원">정회원 (해제/일반)</option>
+            </select>
+            <button onclick="appointMemberRole()" class="btn-navy text-white font-extrabold px-3.5 py-2 rounded-xl text-xs shrink-0">직책 선임</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <button onclick="switchTab('members')" class="gold-card rounded-xl p-2.5 text-left">
+            <div class="text-xs font-extrabold text-[#111E36]">👥 회원·입단 정리</div>
+            <div class="text-[10.5px] text-stone-500 mt-0.5">탈퇴 및 입단신청 삭제</div>
+          </button>
+          <button onclick="openResultModal()" class="gold-card rounded-xl p-2.5 text-left">
+            <div class="text-xs font-extrabold text-[#111E36]">🏆 경기 결과 등록</div>
+            <div class="text-[10.5px] text-stone-500 mt-0.5">스코어·MOM·비고 입력</div>
+          </button>
+        </div>
+
+        <div class="gold-card rounded-2xl p-3 space-y-2">
+          <div class="text-xs font-extrabold text-[#111E36]">📝 관리자 운영 기록</div>
+          <div id="adminMessages" class="h-40 overflow-y-auto space-y-2 pr-1"></div>
+          <div class="flex gap-2 pt-1">
+            <input id="adminInput" type="text" placeholder="관리자 방 메모·운영 지시 입력..."
+                   onkeypress="if(event.key==='Enter') sendAdminChat()"
+                   class="flex-1 px-3 py-2 rounded-xl border border-stone-300 bg-white text-xs focus:outline-none focus:border-[#111E36]" />
+            <button onclick="sendAdminChat()" class="btn-gold font-extrabold px-3.5 py-2 rounded-xl text-xs shrink-0">등록</button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 하단 네비게이션 바 -->
+    <nav id="bottomNav" class="hidden fixed bottom-0 left-0 right-0 max-w-md mx-auto bg-[#FFFDF8] border-t border-[#DED8C8] flex justify-around py-1 px-0.5 z-30 shadow-[0_-3px_10px_rgba(0,0,0,0.05)]">
+      <button onclick="switchTab('home')" class="nav-btn flex flex-col items-center text-[#111E36] font-extrabold text-[9.5px] py-1 px-1" data-tab="home">
+        <span class="text-sm leading-none mb-0.5">🏠</span><span>홈/공지</span>
+      </button>
+      <button onclick="switchTab('schedule')" class="nav-btn flex flex-col items-center text-stone-400 font-medium text-[9.5px] py-1 px-1" data-tab="schedule">
+        <span class="text-sm leading-none mb-0.5">📅</span><span>일정/투표</span>
+      </button>
+      <button onclick="switchTab('chat')" class="nav-btn flex flex-col items-center text-stone-400 font-medium text-[9.5px] py-1 px-1" data-tab="chat">
+        <span class="text-sm leading-none mb-0.5">💬</span><span>단체대화</span>
+      </button>
+      <button onclick="switchTab('photos')" class="nav-btn flex flex-col items-center text-stone-400 font-medium text-[9.5px] py-1 px-1" data-tab="photos">
+        <span class="text-sm leading-none mb-0.5">📷</span><span>사진첩</span>
+      </button>
+      <button onclick="switchTab('members')" class="nav-btn flex flex-col items-center text-stone-400 font-medium text-[9.5px] py-1 px-1" data-tab="members">
+        <span class="text-sm leading-none mb-0.5">👥</span><span>회원명단</span>
+      </button>
+      <button onclick="switchTab('results')" class="nav-btn flex flex-col items-center text-stone-400 font-medium text-[9.5px] py-1 px-1" data-tab="results">
+        <span class="text-sm leading-none mb-0.5">🏆</span><span>경기결과</span>
+      </button>
+      <button onclick="switchTab('admin')" class="manager-only nav-btn hidden flex flex-col items-center text-stone-400 font-medium text-[9.5px] py-1 px-1" data-tab="admin">
+        <span class="text-sm leading-none mb-0.5">🔐</span><span>관리자방</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Firebase 연동 스크립트 -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getFirestore, collection, addDoc, onSnapshot, query, orderBy, doc, updateDoc, setDoc, getDoc, deleteDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBAcoBPv2aw7C72kKijefkYYMJR3nJXFcA",
+      authDomain: "passion-fc.firebaseapp.com",
+      projectId: "passion-fc",
+      storageBucket: "passion-fc.firebasestorage.app",
+      messagingSenderId: "52576399302",
+      appId: "1:52576399302:web:7123fb7f93a7d75cfe8cc7",
+      measurementId: "G-MZWH1W3YVM"
+    };
+
+    const ADMIN_CODES = ['qsy145420'];
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    let currentUser = JSON.parse(localStorage.getItem('passion_user') || 'null');
+    let unsubs = [];
+    let latestMembers = [];
+    let pendingCompressedPhoto = '';
+
+    function escapeHtml(str = '') {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function matchesAdminCode(val = '') {
+      const clean = (val || '').trim().toLowerCase();
+      return ADMIN_CODES.some(code => code.toLowerCase() === clean);
+    }
+
+    function isAdminCredential(name = '', phoneOrCode = '') {
+      return matchesAdminCode(name) || matchesAdminCode(phoneOrCode);
+    }
+
+    function normalizeAccountKey(name = '', phoneOrCode = '') {
+      const n = (name || '').trim();
+      const p = (phoneOrCode || '').trim();
+      if (matchesAdminCode(n)) return 'qsy145420';
+      if (matchesAdminCode(p)) return 'qsy145420';
+      return p.replace(/[^0-9]/g, '');
+    }
+
+    function formatMemberContactForView(phoneOrCode = '', viewerIsManager = false) {
+      if (matchesAdminCode(phoneOrCode)) {
+        return viewerIsManager ? phoneOrCode : '관리자 전용 계정';
+      }
+      return phoneOrCode;
+    }
+
+    function buildPermissions(name, assignedRole, phoneOrCode = '') {
+      const cleanName = (name || '').trim();
+      const hasManager = isAdminCredential(cleanName, phoneOrCode) || assignedRole === '관리자';
+      const hasChairman = cleanName.includes('회장') || assignedRole === '회장';
+      const hasSecretary = cleanName.includes('총무') || assignedRole === '총무';
+      const hasCoach = cleanName.includes('감독') || cleanName.includes('코치') || assignedRole === '감독' || assignedRole === '코치';
+
+      let role = assignedRole === '관리자' && !hasManager ? '정회원' : (assignedRole || '정회원');
+      if (hasManager) {
+        role = '관리자';
+      } else if (!assignedRole) {
+        if (cleanName.includes('회장')) role = '회장';
+        else if (cleanName.includes('총무')) role = '총무';
+        else if (cleanName.includes('감독')) role = '감독';
+        else if (cleanName.includes('코치')) role = '코치';
+      }
+
+      return {
+        role,
+        isManager: hasManager,
+        canWriteNotice: hasManager || hasChairman || hasSecretary || hasCoach,
+        isStaff: hasManager || hasChairman || hasSecretary || hasCoach
+      };
+    }
+
+    function applyRoleVisibility() {
+      if (!currentUser) return;
+      document.getElementById('userNameDisplay').innerText = `${currentUser.name} · ${currentUser.role}`;
+
+      document.querySelectorAll('.notice-writer-only').forEach(el => {
+        el.classList.toggle('hidden', !currentUser.canWriteNotice);
+      });
+      document.querySelectorAll('.staff-only').forEach(el => {
+        el.classList.toggle('hidden', !currentUser.isStaff);
+      });
+      document.querySelectorAll('.manager-only').forEach(el => {
+        el.classList.toggle('hidden', !currentUser.isManager);
+      });
+    }
+
+    window.deleteDocItem = async (colName, docId, label = '항목') => {
+      if (!currentUser?.isManager) return alert('삭제는 관리자 권한으로만 가능합니다.');
+      if (!confirm(`이 ${label}을(를) 삭제하시겠습니까?`)) return;
+      await deleteDoc(doc(db, colName, docId));
+    };
+
+    window.openApplyModal = async () => {
+      const name = prompt('신규 입단 신청자 성함을 입력하세요:');
+      if (!name) return;
+      const position = prompt('선호 포지션을 입력하세요 (예: FW, MF, DF, GK):', 'MF');
+      const rawPhone = prompt('연락 가능한 휴대전화 번호 (- 없이 입력):');
+      if (!rawPhone) return;
+      const phone = rawPhone.replace(/[^0-9]/g, '');
+      if (!phone) return alert('올바른 휴대전화 번호를 입력해 주세요.');
+
+      try {
+        await addDoc(collection(db, 'applicants'), {
+          name: name.trim(),
+          position: (position || '미정').trim(),
+          phone,
+          createdAt: serverTimestamp()
+        });
+        alert('입단 신청이 접수되었습니다. 운영진 확인 후 연락드리겠습니다.');
+      } catch (e) {
+        alert('입단 신청 저장 중 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.');
+      }
+    };
+
+    window.handleLogin = async () => {
+      const rawName = document.getElementById('loginName').value.trim();
+      const rawPhone = document.getElementById('loginPhone').value.trim();
+      const adminInput = isAdminCredential(rawName, rawPhone);
+
+      if (!adminInput && (!rawName || !rawPhone)) {
+        return alert('성함과 휴대전화 번호를 모두 입력해 주세요.');
+      }
+
+      const accountKey = normalizeAccountKey(rawName, rawPhone);
+      if (!accountKey) {
+        return alert('올바른 휴대전화 번호를 입력해 주세요.');
+      }
+
+      const displayName = adminInput ? '관리자' : rawName;
+      let existingRole = null;
+
+      try {
+        const memberSnap = await getDoc(doc(db, 'members', accountKey));
+        if (memberSnap.exists()) {
+          existingRole = memberSnap.data().role;
+        }
+      } catch (e) {
+        console.warn('회원 정보 조회 건너뜀:', e);
+      }
+
+      const perms = buildPermissions(adminInput ? 'qsy145420' : rawName, existingRole, adminInput ? 'qsy145420' : rawPhone);
+
+      currentUser = { name: displayName, phone: accountKey, ...perms };
+      localStorage.setItem('passion_user', JSON.stringify(currentUser));
+
+      try {
+        await setDoc(doc(db, 'members', accountKey), {
+          name: displayName,
+          phone: accountKey,
+          role: perms.role,
+          updatedAt: serverTimestamp()
+        }, { merge: true });
+      } catch (e) {
+        console.warn('회원 정보 저장 건너뜀:', e);
+      }
+
+      initAppUI();
+    };
+
+    window.handleLogout = () => {
+      if (!confirm('현재 화면에서 나가시겠습니까?')) return;
+      unsubs.forEach(fn => fn && fn());
+      unsubs = [];
+      localStorage.removeItem('passion_user');
+      currentUser = null;
+      location.reload();
+    };
+
+    function initAppUI() {
+      if (!currentUser) return;
+      const perms = buildPermissions(currentUser.name, currentUser.role, currentUser.phone);
+      currentUser = { ...currentUser, ...perms };
+      localStorage.setItem('passion_user', JSON.stringify(currentUser));
+
+      document.getElementById('loginScreen').classList.add('hidden');
+      document.getElementById('mainContent').classList.remove('hidden');
+      document.getElementById('bottomNav').classList.remove('hidden');
+      document.getElementById('userBadge').classList.remove('hidden');
+
+      applyRoleVisibility();
+      startListeners();
+
+      if (currentUser.isManager) {
+        switchTab('admin');
+      }
+    }
+
+    window.switchTab = (tabName) => {
+      if (tabName === 'admin' && !currentUser?.isManager) {
+        return alert('관리자 방은 지정된 관리자만 이용할 수 있습니다.');
+      }
+      ['home', 'schedule', 'chat', 'photos', 'members', 'results', 'admin'].forEach(t => {
+        const sec = document.getElementById(`tab-${t}`);
+        if (sec) sec.classList.add('hidden');
+      });
+      const target = document.getElementById(`tab-${tabName}`);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        if (btn.dataset.tab === tabName) {
+          btn.classList.remove('text-stone-400', 'font-medium');
+          btn.classList.add('text-[#111E36]', 'font-extrabold');
+        } else {
+          btn.classList.add('text-stone-400', 'font-medium');
+          btn.classList.remove('text-[#111E36]', 'font-extrabold');
+        }
+      });
+    };
+
+    window.openNoticeModal = async () => {
+      if (!currentUser?.canWriteNotice) {
+        return alert('공지사항 작성은 회장·총무·감독·코치(및 관리자)만 가능합니다.');
+      }
+      const title = prompt('공지사항 제목을 입력하세요:');
+      if (!title) return;
+      const content = prompt('공지 내용을 입력하세요:');
+      await addDoc(collection(db, 'notices'), {
+        title: title.trim(),
+        content: (content || '').trim(),
+        author: `${currentUser.name} (${currentUser.role})`,
+        createdAt: serverTimestamp()
+      });
+    };
+
+    window.openMatchModal = async () => {
+      if (!currentUser?.isStaff) return alert('운영진만 일정을 등록할 수 있습니다.');
+      const date = prompt('경기 일시를 입력하세요 (예: 2026-12-20 (일) 오후 2시):');
+      if (!date) return;
+      const place = prompt('구장 및 상대팀을 입력하세요 (예: 효창운동장 / vs 서울시니어FC):');
+      await addDoc(collection(db, 'matches'), {
+        date: date.trim(),
+        place: (place || '미정').trim(),
+        votes: {},
+        createdAt: serverTimestamp()
+      });
+    };
+
+    window.voteMatch = async (matchId, status) => {
+      const matchRef = doc(db, 'matches', matchId);
+      await updateDoc(matchRef, {
+        [`votes.${currentUser.phone}`]: { name: currentUser.name, status }
+      });
+    };
+
+    window.sendChat = async () => {
+      const input = document.getElementById('chatInput');
+      const text = input.value.trim();
+      if (!text) return;
+      input.value = '';
+      await addDoc(collection(db, 'chats'), {
+        sender: currentUser.name,
+        role: currentUser.role,
+        phone: currentUser.phone,
+        text,
+        createdAt: serverTimestamp()
+      });
+    };
+
+    window.previewSelectedPhoto = (event) => {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          const maxDim = 960;
+          let width = img.width;
+          let height = img.height;
+          if (width > maxDim || height > maxDim) {
+            if (width > height) {
+              height = Math.round((height * maxDim) / width);
+              width = maxDim;
+            } else {
+              width = Math.round((width * maxDim) / height);
+              height = maxDim;
+            }
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, width, height);
+          pendingCompressedPhoto = canvas.toDataURL('image/jpeg', 0.72);
+          document.getElementById('photoPreviewImg').src = pendingCompressedPhoto;
+          document.getElementById('photoPreviewWrap').classList.remove('hidden');
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    };
+
+    window.clearSelectedPhoto = () => {
+      pendingCompressedPhoto = '';
+      const input = document.getElementById('photoFileInput');
+      if (input) input.value = '';
+      document.getElementById('photoPreviewImg').src = '';
+      document.getElementById('photoPreviewWrap').classList.add('hidden');
+    };
+
+    window.uploadClubPhoto = async () => {
+      if (!pendingCompressedPhoto) return alert('먼저 올릴 사진 파일을 선택해 주세요.');
+      const caption = document.getElementById('photoCaptionInput').value.trim();
+      const btn = document.getElementById('photoUploadBtn');
+      btn.disabled = true;
+      btn.innerText = '등록중...';
+
+      try {
+        await addDoc(collection(db, 'photos'), {
+          imageData: pendingCompressedPhoto,
+          caption: caption || '열정축구클럽 활동 사진',
+          author: `${currentUser.name} (${currentUser.role})`,
+          createdAt: serverTimestamp()
+        });
+        document.getElementById('photoCaptionInput').value = '';
+        clearSelectedPhoto();
+      } catch (e) {
+        alert('사진 등록 중 오류가 발생했습니다. 다시 시도해 주세요.');
+      } finally {
+        btn.disabled = false;
+        btn.innerText = '사진 올리기';
+      }
+    };
+
+    window.sendAdminChat = async () => {
+      if (!currentUser?.isManager) return alert('관리자 방 작성은 관리자만 가능합니다.');
+      const input = document.getElementById('adminInput');
+      const text = input.value.trim();
+      if (!text) return;
+      input.value = '';
+      await addDoc(collection(db, 'admin_room'), {
+        sender
