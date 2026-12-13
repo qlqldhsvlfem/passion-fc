@@ -62,12 +62,22 @@
       background: linear-gradient(180deg, #182C4E 0%, #0E1A30 100%);
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
     }
+    .photo-zoom-stage {
+      touch-action: none;
+      overflow: hidden;
+    }
+    .photo-zoom-img {
+      transform-origin: center center;
+      transition: transform 0.12s ease-out;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
   </style>
 </head>
 <body class="min-h-screen select-none">
   <div id="app" class="max-w-md mx-auto min-h-screen bg-[#F5F0E4] shadow-2xl flex flex-col relative pb-16 border-x border-[#D7D0C0]">
 
-    <!-- 상단 헤더 (좌측 엠블럼 확대) -->
+    <!-- 상단 헤더 -->
     <header class="club-header text-white px-2.5 py-1.5 flex items-center justify-between sticky top-0 z-20">
       <div class="flex items-center gap-2.5 min-w-0">
         <div class="w-12 h-12 rounded-lg bg-[#0B1528] border border-[#D6A843]/80 flex items-center justify-center overflow-hidden shrink-0">
@@ -95,7 +105,7 @@
       </div>
     </header>
 
-    <!-- 첫 화면 (중앙 엠블럼 확대 + 배경 적용 / 55+ 및 11:11 삭제) -->
+    <!-- 첫 화면 (비로그인 시) -->
     <main id="loginScreen" class="flex-1 px-2.5 pt-2 pb-1.5 space-y-2">
       <section class="stadium-banner rounded-xl border-[1.5px] border-[#D6A843]/80 px-2.5 pt-2 pb-2.5 text-center text-white overflow-hidden">
         <div class="w-full h-28 mx-auto flex items-center justify-center overflow-hidden rounded-lg">
@@ -196,7 +206,7 @@
         </div>
       </section>
 
-      <!-- 탭 2: 경기 일정 및 참석 투표 (한눈에 보기) -->
+      <!-- 탭 2: 경기 일정 및 참석 투표 -->
       <section id="tab-schedule" class="hidden space-y-3.5">
         <div class="flex justify-between items-center">
           <div>
@@ -208,39 +218,55 @@
         <div id="matchList" class="space-y-3"></div>
       </section>
 
-      <!-- 탭 3: 실시간 단체 대화방 -->
+      <!-- 탭 3: 실시간 단체 대화방 (사진 첨부 + 링크 연결) -->
       <section id="tab-chat" class="hidden flex flex-col h-[calc(100vh-145px)]">
         <div class="flex items-center justify-between mb-2">
           <h2 class="font-extrabold text-base text-[#111E36]">💬 회원 단체 대화방</h2>
-          <span class="text-[10.5px] font-bold text-stone-500 bg-[#FFFDF8] px-2.5 py-0.5 rounded-full border border-stone-200">전체 회원 자유 대화</span>
+          <span class="text-[10.5px] font-bold text-stone-500 bg-[#FFFDF8] px-2.5 py-0.5 rounded-full border border-stone-200">사진 · 링크 공유 가능</span>
         </div>
         <div id="chatMessages" class="flex-1 bg-[#FFFDF8] rounded-2xl p-3 overflow-y-auto space-y-2 border border-stone-200 shadow-inner"></div>
-        <div class="mt-2 flex gap-2">
-          <input id="chatInput" type="text" placeholder="회원님들과 자유롭게 인사를 나누세요..."
+
+        <div id="chatPhotoPreviewWrap" class="hidden mt-1.5 relative bg-[#FFFDF8] p-1.5 rounded-xl border border-[#D6A843]/60 flex items-center gap-2">
+          <img id="chatPhotoPreviewImg" src="" alt="채팅 사진 미리보기" class="w-12 h-12 rounded-lg object-cover bg-stone-100 shrink-0" />
+          <span class="text-[11px] font-bold text-[#111E36] truncate flex-1">첨부할 사진이 선택되었습니다.</span>
+          <button type="button" onclick="clearChatPhoto()" class="text-[10.5px] font-bold bg-rose-50 text-rose-600 border border-rose-200 px-2 py-1 rounded-lg shrink-0">취소</button>
+        </div>
+
+        <div class="mt-2 flex gap-1.5 items-center">
+          <label for="chatPhotoInput" title="사진 첨부" class="cursor-pointer bg-[#FFFDF8] hover:bg-stone-100 border border-stone-300 text-[#111E36] font-extrabold px-2.5 py-2.5 rounded-xl text-xs shrink-0">
+            📷
+          </label>
+          <input id="chatPhotoInput" type="file" accept="image/*" class="hidden" onchange="previewChatPhoto(event)" />
+          <input id="chatInput" type="text" placeholder="메시지나 https:// 링크를 입력하세요..."
                  onkeypress="if(event.key==='Enter') sendChat()"
-                 class="flex-1 px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-xs focus:outline-none focus:border-[#111E36]" />
-          <button onclick="sendChat()" class="btn-navy text-white font-bold px-3.5 py-2.5 rounded-xl text-xs shrink-0">전송</button>
+                 class="flex-1 min-w-0 px-3 py-2.5 rounded-xl border border-stone-300 bg-white text-xs focus:outline-none focus:border-[#111E36]" />
+          <button id="chatSendBtn" onclick="sendChat()" class="btn-navy text-white font-bold px-3.5 py-2.5 rounded-xl text-xs shrink-0">전송</button>
         </div>
       </section>
 
-      <!-- 탭 4: 사진첩 (이미지 업로드 방) -->
+      <!-- 탭 4: 사진첩 (여러 장 동시 업로드 + 1장씩 보기/확대) -->
       <section id="tab-photos" class="hidden space-y-3.5">
         <div>
           <h2 class="font-extrabold text-base text-[#111E36]">📷 클럽 사진첩</h2>
-          <p class="text-[10.5px] text-stone-400">경기 사진과 모임 추억을 회원들과 함께 공유하세요.</p>
+          <p class="text-[10.5px] text-stone-400">여러 장을 한 번에 올리고, 클릭해 한 장씩 넘겨 보거나 확대하세요.</p>
         </div>
 
         <div class="gold-card rounded-2xl p-3 space-y-2">
           <label for="photoFileInput" class="block w-full cursor-pointer bg-[#FAF7EE] hover:bg-stone-100 border border-dashed border-[#D6A843] rounded-xl px-3 py-2 text-center text-xs font-bold text-[#111E36]">
-            🖼️ 사진 선택하기 (갤러리 / 카메라)
+            🖼️ 사진 여러 장 선택하기 (갤러리 / 카메라)
           </label>
-          <input id="photoFileInput" type="file" accept="image/*" class="hidden" onchange="previewSelectedPhoto(event)" />
-          <div id="photoPreviewWrap" class="hidden relative rounded-xl overflow-hidden border border-stone-200 bg-stone-50">
-            <img id="photoPreviewImg" src="" alt="미리보기" class="w-full max-h-52 object-contain mx-auto" />
-            <button type="button" onclick="clearSelectedPhoto()" class="absolute top-2 right-2 bg-black/70 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">취소</button>
+          <input id="photoFileInput" type="file" accept="image/*" multiple class="hidden" onchange="previewSelectedPhotos(event)" />
+
+          <div id="photoPreviewWrap" class="hidden space-y-1.5 bg-[#FAF7EE] p-2 rounded-xl border border-stone-200">
+            <div class="flex items-center justify-between">
+              <span id="photoPreviewCount" class="text-[11px] font-extrabold text-[#111E36]">선택된 사진: 0장</span>
+              <button type="button" onclick="clearSelectedPhotos()" class="text-[10.5px] font-bold bg-rose-50 text-rose-600 border border-rose-200 px-2 py-0.5 rounded-full">전체 취소</button>
+            </div>
+            <div id="photoPreviewGrid" class="grid grid-cols-4 gap-1.5 max-h-40 overflow-y-auto"></div>
           </div>
+
           <div class="flex gap-2">
-            <input id="photoCaptionInput" type="text" placeholder="사진 설명 입력 (예: 일요 정기전 단체사진)"
+            <input id="photoCaptionInput" type="text" placeholder="앨범/사진 설명 입력 (예: 일요 정기전 모음)"
                    onkeypress="if(event.key==='Enter') uploadClubPhoto()"
                    class="flex-1 px-3 py-2 rounded-xl border border-stone-300 bg-white text-xs focus:outline-none focus:border-[#111E36]" />
             <button id="photoUploadBtn" onclick="uploadClubPhoto()" class="btn-navy text-white font-extrabold px-3.5 py-2 rounded-xl text-xs shrink-0">사진 올리기</button>
@@ -364,6 +390,44 @@
         <span class="text-sm leading-none mb-0.5">🔐</span><span>관리자방</span>
       </button>
     </nav>
+
+    <!-- 사진첩 사진 1장씩 보기 & 단독 확대/축소 모달 -->
+    <div id="photoLightboxModal" class="hidden fixed inset-0 z-50 bg-black/90 flex flex-col justify-between p-3" onclick="if(event.target===this) closePhotoLightbox()">
+      <div class="flex items-center justify-between text-white gap-2">
+        <div class="min-w-0">
+          <div id="lightboxCaption" class="text-xs font-extrabold text-[#F0CE7A] truncate"></div>
+          <div class="flex items-center gap-2 text-[10.5px] text-slate-300">
+            <span id="lightboxCounter" class="font-bold text-[#F0CE7A]">1 / 1</span>
+            <span id="lightboxAuthor" class="truncate"></span>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <span id="lightboxZoomLabel" class="text-[11px] font-bold bg-white/10 px-2 py-1 rounded-lg text-[#F0CE7A]">100%</span>
+          <button type="button" onclick="closePhotoLightbox()" class="bg-white/15 hover:bg-white/25 text-white text-xs font-bold px-2.5 py-1 rounded-lg">닫기</button>
+        </div>
+      </div>
+
+      <div id="photoZoomStage" class="photo-zoom-stage flex-1 my-2 rounded-2xl border border-white/15 bg-[#091120] flex items-center justify-center relative"
+           onwheel="handlePhotoWheel(event)"
+           onpointerdown="handlePhotoPointerDown(event)"
+           onpointermove="handlePhotoPointerMove(event)"
+           onpointerup="handlePhotoPointerUp(event)"
+           onpointercancel="handlePhotoPointerUp(event)">
+        <img id="lightboxImg" src="" alt="확대 사진" class="photo-zoom-img max-h-full max-w-full object-contain" ondblclick="togglePhotoDoubleClick()" />
+      </div>
+
+      <div class="space-y-2">
+        <div class="flex items-center justify-between gap-2">
+          <button type="button" onclick="stepLightboxPhoto(-1)" class="flex-1 bg-white/15 hover:bg-white/25 text-white font-extrabold py-2 rounded-xl text-xs">◀ 이전 사진</button>
+          <button type="button" onclick="stepLightboxPhoto(1)" class="flex-1 bg-white/15 hover:bg-white/25 text-white font-extrabold py-2 rounded-xl text-xs">다음 사진 ▶</button>
+        </div>
+        <div class="flex items-center justify-center gap-2">
+          <button type="button" onclick="adjustPhotoZoom(-0.5)" class="bg-white/15 hover:bg-white/25 text-white font-extrabold px-3.5 py-2 rounded-xl text-xs">축소 (-)</button>
+          <button type="button" onclick="resetPhotoZoom()" class="bg-[#FFFDF8] text-[#111E36] font-extrabold px-3.5 py-2 rounded-xl text-xs">원래 크기</button>
+          <button type="button" onclick="adjustPhotoZoom(0.5)" class="btn-gold font-extrabold px-3.5 py-2 rounded-xl text-xs">확대 (+)</button>
+        </div>
+      </div>
+    </div>
   </div>
 
   <!-- Firebase 연동 스크립트 -->
@@ -389,7 +453,19 @@
     let currentUser = JSON.parse(localStorage.getItem('passion_user') || 'null');
     let unsubs = [];
     let latestMembers = [];
-    let pendingCompressedPhoto = '';
+
+    let pendingCompressedPhotos = [];
+    let pendingChatPhoto = '';
+    let photoGalleryGroups = [];
+    let activeGroupIdx = 0;
+    let activePhotoIdx = 0;
+
+    let zoomScale = 1;
+    let panX = 0;
+    let panY = 0;
+    let activePointers = new Map();
+    let lastPinchDist = null;
+    let dragStart = null;
 
     function escapeHtml(str = '') {
       return String(str)
@@ -398,6 +474,57 @@
         .replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;')
         .replace(/'/g, '&#39;');
+    }
+
+    function compressImageFile(file, maxDim = 800, quality = 0.65) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            let width = img.width;
+            let height = img.height;
+            if (width > maxDim || height > maxDim) {
+              if (width > height) {
+                height = Math.round((height * maxDim) / width);
+                width = maxDim;
+              } else {
+                width = Math.round((width * maxDim) / height);
+                height = maxDim;
+              }
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, width, height);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.onerror = reject;
+          img.src = e.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function formatChatBubbleHtml(text = '', isMe = false) {
+      const urlRegex = /(https?:\/\/[^\s<]+)/g;
+      const linkClass = isMe
+        ? 'underline font-extrabold text-[#F0CE7A] break-all'
+        : 'underline font-extrabold text-[#1A2F54] break-all';
+      let lastIndex = 0;
+      let html = '';
+      for (const match of text.matchAll(urlRegex)) {
+        const matchedUrl = match[0];
+        const idx = match.index ?? 0;
+        html += escapeHtml(text.slice(lastIndex, idx));
+        const safeHref = escapeHtml(matchedUrl);
+        html += `<a href="${safeHref}" target="_blank" rel="noopener noreferrer" class="${linkClass}">${safeHref}</a>`;
+        lastIndex = idx + matchedUrl.length;
+      }
+      html += escapeHtml(text.slice(lastIndex));
+      return html;
     }
 
     function matchesAdminCode(val = '') {
@@ -622,63 +749,119 @@
       });
     };
 
+    window.previewChatPhoto = async (event) => {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      try {
+        pendingChatPhoto = await compressImageFile(file, 800, 0.7);
+        document.getElementById('chatPhotoPreviewImg').src = pendingChatPhoto;
+        document.getElementById('chatPhotoPreviewWrap').classList.remove('hidden');
+      } catch (e) {
+        alert('채팅 사진을 불러오는 중 오류가 발생했습니다.');
+      }
+    };
+
+    window.clearChatPhoto = () => {
+      pendingChatPhoto = '';
+      const input = document.getElementById('chatPhotoInput');
+      if (input) input.value = '';
+      document.getElementById('chatPhotoPreviewImg').src = '';
+      document.getElementById('chatPhotoPreviewWrap').classList.add('hidden');
+    };
+
     window.sendChat = async () => {
       const input = document.getElementById('chatInput');
       const text = input.value.trim();
-      if (!text) return;
-      input.value = '';
-      await addDoc(collection(db, 'chats'), {
-        sender: currentUser.name,
-        role: currentUser.role,
-        phone: currentUser.phone,
-        text,
-        createdAt: serverTimestamp()
-      });
+      if (!text && !pendingChatPhoto) return;
+
+      const btn = document.getElementById('chatSendBtn');
+      btn.disabled = true;
+      try {
+        await addDoc(collection(db, 'chats'), {
+          sender: currentUser.name,
+          role: currentUser.role,
+          phone: currentUser.phone,
+          text,
+          imageData: pendingChatPhoto || '',
+          createdAt: serverTimestamp()
+        });
+        input.value = '';
+        clearChatPhoto();
+      } catch (e) {
+        alert('메시지 전송 중 오류가 발생했습니다.');
+      } finally {
+        btn.disabled = false;
+      }
     };
 
-    window.previewSelectedPhoto = (event) => {
-      const file = event.target.files?.[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (e) => {
-        const img = new Image();
-        img.onload = () => {
-          const maxDim = 960;
-          let width = img.width;
-          let height = img.height;
-          if (width > maxDim || height > maxDim) {
-            if (width > height) {
-              height = Math.round((height * maxDim) / width);
-              width = maxDim;
-            } else {
-              width = Math.round((width * maxDim) / height);
-              height = maxDim;
-            }
-          }
-          const canvas = document.createElement('canvas');
-          canvas.width = width;
-          canvas.height = height;
-          const ctx = canvas.getContext('2d');
-          ctx.drawImage(img, 0, 0, width, height);
-          pendingCompressedPhoto = canvas.toDataURL('image/jpeg', 0.72);
-          document.getElementById('photoPreviewImg').src = pendingCompressedPhoto;
-          document.getElementById('photoPreviewWrap').classList.remove('hidden');
-        };
-        img.src = e.target.result;
-      };
-      reader.readAsDataURL(file);
+    window.previewSelectedPhotos = async (event) => {
+      const files = Array.from(event.target.files || []);
+      if (!files.length) return;
+
+      const maxFiles = 8;
+      const selected = files.slice(0, maxFiles);
+      if (files.length > maxFiles) {
+        alert(`한 번에 최대 ${maxFiles}장까지만 선택할 수 있어 앞의 ${maxFiles}장만 불러옵니다.`);
+      }
+
+      const btn = document.getElementById('photoUploadBtn');
+      btn.disabled = true;
+      btn.innerText = '준비중...';
+
+      try {
+        const compressedList = [];
+        for (const f of selected) {
+          compressedList.push(await compressImageFile(f, 800, 0.65));
+        }
+        pendingCompressedPhotos = compressedList;
+        renderPhotoPreviewGrid();
+      } catch (e) {
+        alert('사진을 불러오는 중 오류가 발생했습니다.');
+      } finally {
+        btn.disabled = false;
+        btn.innerText = '사진 올리기';
+      }
     };
 
-    window.clearSelectedPhoto = () => {
-      pendingCompressedPhoto = '';
+    function renderPhotoPreviewGrid() {
+      const wrap = document.getElementById('photoPreviewWrap');
+      const grid = document.getElementById('photoPreviewGrid');
+      const countEl = document.getElementById('photoPreviewCount');
+
+      if (!pendingCompressedPhotos.length) {
+        wrap.classList.add('hidden');
+        grid.innerHTML = '';
+        return;
+      }
+
+      countEl.innerText = `선택된 사진: ${pendingCompressedPhotos.length}장`;
+      grid.innerHTML = pendingCompressedPhotos.map((src, i) => `
+        <div class="relative aspect-square rounded-lg overflow-hidden border border-stone-200 bg-white">
+          <img src="${src}" alt="미리보기 ${i + 1}" class="w-full h-full object-cover" />
+          <button type="button" onclick="removePreviewPhoto(${i})" class="absolute top-0.5 right-0.5 bg-black/75 text-white text-[9px] font-bold w-4 h-4 rounded-full leading-none">×</button>
+        </div>
+      `).join('');
+      wrap.classList.remove('hidden');
+    }
+
+    window.removePreviewPhoto = (idx) => {
+      pendingCompressedPhotos.splice(idx, 1);
+      renderPhotoPreviewGrid();
+      if (!pendingCompressedPhotos.length) {
+        const input = document.getElementById('photoFileInput');
+        if (input) input.value = '';
+      }
+    };
+
+    window.clearSelectedPhotos = () => {
+      pendingCompressedPhotos = [];
       const input = document.getElementById('photoFileInput');
       if (input) input.value = '';
-      document.getElementById('photoPreviewImg').src = '';
-      document.getElementById('photoPreviewWrap').classList.add('hidden');
+      renderPhotoPreviewGrid();
     };
 
     window.uploadClubPhoto = async () => {
-      if (!pendingCompressedPhoto) return alert('먼저 올릴 사진 파일을 선택해 주세요.');
+      if (!pendingCompressedPhotos.length) return alert('먼저 올릴 사진을 1장 이상 선택해 주세요.');
       const caption = document.getElementById('photoCaptionInput').value.trim();
       const btn = document.getElementById('photoUploadBtn');
       btn.disabled = true;
@@ -686,20 +869,213 @@
 
       try {
         await addDoc(collection(db, 'photos'), {
-          imageData: pendingCompressedPhoto,
-          caption: caption || '열정축구클럽 활동 사진',
+          images: pendingCompressedPhotos,
+          imageData: pendingCompressedPhotos[0],
+          caption: caption || `열정축구클럽 사진 (${pendingCompressedPhotos.length}장)`,
           author: `${currentUser.name} (${currentUser.role})`,
           createdAt: serverTimestamp()
         });
         document.getElementById('photoCaptionInput').value = '';
-        clearSelectedPhoto();
+        clearSelectedPhotos();
       } catch (e) {
-        alert('사진 등록 중 오류가 발생했습니다. 다시 시도해 주세요.');
+        alert('사진 등록 중 오류가 발생했습니다. 사진 수를 줄여 다시 시도해 주세요.');
       } finally {
         btn.disabled = false;
         btn.innerText = '사진 올리기';
       }
     };
+
+    function getGroupImages(docData) {
+      if (Array.isArray(docData?.images) && docData.images.length) return docData.images;
+      if (docData?.imageData) return [docData.imageData];
+      return [];
+    }
+
+    window.selectCardPhoto = (groupIdx, photoIdx) => {
+      const group = photoGalleryGroups[groupIdx];
+      if (!group) return;
+      group.currentIdx = photoIdx;
+      renderPhotoGalleryList();
+    };
+
+    window.stepCardPhoto = (event, groupIdx, delta) => {
+      event.stopPropagation();
+      const group = photoGalleryGroups[groupIdx];
+      if (!group || !group.images.length) return;
+      const len = group.images.length;
+      group.currentIdx = (group.currentIdx + delta + len) % len;
+      renderPhotoGalleryList();
+    };
+
+    function applyPhotoTransform() {
+      const img = document.getElementById('lightboxImg');
+      if (!img) return;
+      if (zoomScale <= 1) {
+        zoomScale = 1;
+        panX = 0;
+        panY = 0;
+      }
+      img.style.transform = `translate(${panX}px, ${panY}px) scale(${zoomScale})`;
+      document.getElementById('lightboxZoomLabel').innerText = `${Math.round(zoomScale * 100)}%`;
+    }
+
+    function syncLightboxView() {
+      const group = photoGalleryGroups[activeGroupIdx];
+      if (!group || !group.images.length) return;
+      activePhotoIdx = Math.max(0, Math.min(group.images.length - 1, activePhotoIdx));
+      group.currentIdx = activePhotoIdx;
+
+      zoomScale = 1;
+      panX = 0;
+      panY = 0;
+      activePointers.clear();
+      lastPinchDist = null;
+      dragStart = null;
+
+      document.getElementById('lightboxImg').src = group.images[activePhotoIdx];
+      document.getElementById('lightboxCaption').innerText = group.caption || '열정축구클럽 사진';
+      document.getElementById('lightboxCounter').innerText = `${activePhotoIdx + 1} / ${group.images.length}`;
+      document.getElementById('lightboxAuthor').innerText = group.author ? `· 등록: ${group.author}` : '';
+      applyPhotoTransform();
+    }
+
+    window.openPhotoLightboxByIndex = (groupIdx, photoIdx = null) => {
+      const group = photoGalleryGroups[groupIdx];
+      if (!group || !group.images.length) return;
+      activeGroupIdx = groupIdx;
+      activePhotoIdx = photoIdx !== null ? photoIdx : (group.currentIdx || 0);
+      syncLightboxView();
+      document.getElementById('photoLightboxModal').classList.remove('hidden');
+    };
+
+    window.closePhotoLightbox = () => {
+      document.getElementById('photoLightboxModal').classList.add('hidden');
+      zoomScale = 1;
+      panX = 0;
+      panY = 0;
+      applyPhotoTransform();
+    };
+
+    window.stepLightboxPhoto = (delta) => {
+      const group = photoGalleryGroups[activeGroupIdx];
+      if (!group || !group.images.length) return;
+      const len = group.images.length;
+      activePhotoIdx = (activePhotoIdx + delta + len) % len;
+      syncLightboxView();
+      renderPhotoGalleryList();
+    };
+
+    window.adjustPhotoZoom = (delta) => {
+      zoomScale = Math.min(4, Math.max(1, Number((zoomScale + delta).toFixed(2))));
+      applyPhotoTransform();
+    };
+
+    window.resetPhotoZoom = () => {
+      zoomScale = 1;
+      panX = 0;
+      panY = 0;
+      applyPhotoTransform();
+    };
+
+    window.togglePhotoDoubleClick = () => {
+      if (zoomScale > 1) {
+        resetPhotoZoom();
+      } else {
+        zoomScale = 2;
+        applyPhotoTransform();
+      }
+    };
+
+    window.handlePhotoWheel = (e) => {
+      e.preventDefault();
+      adjustPhotoZoom(e.deltaY < 0 ? 0.35 : -0.35);
+    };
+
+    window.handlePhotoPointerDown = (e) => {
+      activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (activePointers.size === 2) {
+        const pts = Array.from(activePointers.values());
+        lastPinchDist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+        dragStart = null;
+      } else if (activePointers.size === 1 && zoomScale > 1) {
+        dragStart = { x: e.clientX - panX, y: e.clientY - panY };
+      }
+    };
+
+    window.handlePhotoPointerMove = (e) => {
+      if (!activePointers.has(e.pointerId)) return;
+      activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+      if (activePointers.size === 2) {
+        const pts = Array.from(activePointers.values());
+        const dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+        if (lastPinchDist && lastPinchDist > 0) {
+          const ratio = dist / lastPinchDist;
+          zoomScale = Math.min(4, Math.max(1, Number((zoomScale * ratio).toFixed(2))));
+          applyPhotoTransform();
+        }
+        lastPinchDist = dist;
+      } else if (activePointers.size === 1 && dragStart && zoomScale > 1) {
+        panX = e.clientX - dragStart.x;
+        panY = e.clientY - dragStart.y;
+        applyPhotoTransform();
+      }
+    };
+
+    window.handlePhotoPointerUp = (e) => {
+      activePointers.delete(e.pointerId);
+      if (activePointers.size < 2) lastPinchDist = null;
+      if (activePointers.size === 0) dragStart = null;
+    };
+
+    function renderPhotoGalleryList() {
+      const list = document.getElementById('photoList');
+      if (!photoGalleryGroups.length) {
+        list.innerHTML = '<p class="text-center text-stone-400 text-xs py-10 bg-[#FFFDF8] rounded-2xl border border-stone-200">등록된 사진이 없습니다. 첫 번째 클럽 사진을 올려보세요!</p>';
+        return;
+      }
+
+      list.innerHTML = photoGalleryGroups.map((g, gIdx) => {
+        const curIdx = Math.max(0, Math.min(g.images.length - 1, g.currentIdx || 0));
+        const activeSrc = g.images[curIdx];
+        const multi = g.images.length > 1;
+
+        const thumbsHtml = multi ? `
+          <div class="flex gap-1.5 overflow-x-auto px-3 pt-2 pb-1 bg-[#FFFDF8]">
+            ${g.images.map((src, pIdx) => `
+              <button type="button" onclick="selectCardPhoto(${gIdx}, ${pIdx})"
+                      class="w-11 h-11 rounded-lg overflow-hidden border shrink-0 ${pIdx === curIdx ? 'border-[#111E36] ring-2 ring-[#D6A843]' : 'border-stone-200 opacity-75'}">
+                <img src="${src}" alt="썸네일 ${pIdx + 1}" class="w-full h-full object-cover" />
+              </button>
+            `).join('')}
+          </div>
+        ` : '';
+
+        const navButtonsHtml = multi ? `
+          <button type="button" onclick="stepCardPhoto(event, ${gIdx}, -1)"
+                  class="absolute left-2 top-1/2 -translate-y-1/2 bg-black/65 text-white text-xs font-extrabold w-7 h-7 rounded-full">◀</button>
+          <button type="button" onclick="stepCardPhoto(event, ${gIdx}, 1)"
+                  class="absolute right-2 top-1/2 -translate-y-1/2 bg-black/65 text-white text-xs font-extrabold w-7 h-7 rounded-full">▶</button>
+        ` : '';
+
+        return `<div class="gold-card rounded-2xl overflow-hidden">
+          <div class="bg-[#0B1528] flex items-center justify-center relative cursor-zoom-in" onclick="openPhotoLightboxByIndex(${gIdx}, ${curIdx})">
+            <img src="${activeSrc}" alt="${escapeHtml(g.caption || '클럽 사진')}" class="w-full max-h-72 object-contain" />
+            ${navButtonsHtml}
+            <span class="absolute top-2 left-2 bg-black/70 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">${curIdx + 1} / ${g.images.length}장</span>
+            <span class="absolute bottom-2 right-2 bg-black/70 text-[#F0CE7A] text-[10px] font-bold px-2 py-0.5 rounded-full">🔍 1장 확대</span>
+          </div>
+          ${thumbsHtml}
+          <div class="p-3 flex items-start justify-between gap-2">
+            <div class="min-w-0">
+              <p class="text-xs font-extrabold text-[#111E36] break-words">${escapeHtml(g.caption || '')}</p>
+              <p class="text-[10.5px] text-stone-400 mt-1">등록: ${escapeHtml(g.author || '회원')}</p>
+            </div>
+            ${currentUser.isManager ? `<button onclick="deleteDocItem('photos', '${g.id}', '사진 게시물')" class="text-[11px] font-bold text-rose-600 bg-rose-50 border border-rose-200 px-2 py-0.5 rounded-lg shrink-0">삭제</button>` : ''}
+          </div>
+        </div>`;
+      }).join('');
+    }
 
     window.sendAdminChat = async () => {
       if (!currentUser?.isManager) return alert('관리자 방 작성은 관리자만 가능합니다.');
@@ -906,13 +1282,19 @@
         box.innerHTML = snap.docs.map(d => {
           const c = d.data();
           const isMe = c.phone === currentUser.phone;
+          const imgHtml = c.imageData
+            ? `<img src="${c.imageData}" alt="대화 첨부 사진" class="rounded-xl max-h-52 w-auto object-contain mb-1.5 border border-black/10" />`
+            : '';
+          const textHtml = c.text
+            ? `<div class="leading-relaxed whitespace-pre-wrap break-words">${formatChatBubbleHtml(c.text, isMe)}</div>`
+            : '';
           return `<div class="flex flex-col ${isMe ? 'items-end' : 'items-start'}">
             <div class="flex items-center gap-1.5 mb-0.5">
               <span class="text-[10.5px] text-stone-500">${escapeHtml(c.sender)} · ${escapeHtml(c.role)}</span>
               ${currentUser.isManager ? `<button onclick="deleteDocItem('chats', '${d.id}', '대화 메시지')" class="text-[10px] text-rose-500 hover:underline font-bold">삭제</button>` : ''}
             </div>
             <div class="px-3 py-2 rounded-2xl text-xs max-w-[82%] ${isMe ? 'btn-navy text-white' : 'bg-[#F5F0E4] border border-stone-200 text-stone-800'}">
-              ${escapeHtml(c.text)}
+              ${imgHtml}${textHtml}
             </div>
           </div>`;
         }).join('');
@@ -920,26 +1302,21 @@
       }));
 
       unsubs.push(onSnapshot(query(collection(db, 'photos'), orderBy('createdAt', 'desc')), (snap) => {
-        const list = document.getElementById('photoList');
-        if (snap.empty) {
-          list.innerHTML = '<p class="text-center text-stone-400 text-xs py-10 bg-[#FFFDF8] rounded-2xl border border-stone-200">등록된 사진이 없습니다. 첫 번째 클럽 사진을 올려보세요!</p>';
-          return;
-        }
-        list.innerHTML = snap.docs.map(d => {
-          const p = d.data();
-          return `<div class="gold-card rounded-2xl overflow-hidden">
-            <div class="bg-[#0B1528] flex items-center justify-center">
-              <img src="${p.imageData}" alt="${escapeHtml(p.caption || '클럽 사진')}" class="w-full max-h-72 object-contain" />
-            </div>
-            <div class="p-3 flex items-start justify-between gap-2">
-              <div class="min-w-0">
-                <p class="text-xs font-extrabold text-[#111E36] break-words">${escapeHtml(p.caption || '')}</p>
-                <p class="text-[10.5px] text-stone-400 mt-1">등록: ${escapeHtml(p.author || '회원')}</p>
-              </div>
-              ${currentUser.isManager ? `<button onclick="deleteDocItem('photos', '${d.id}', '사진 게시물')" class="text-[11px] font-bold text-rose-600 bg-rose-50 border border-rose-200 px-2 py-0.5 rounded-lg shrink-0">삭제</button>` : ''}
-            </div>
-          </div>`;
-        }).join('');
+        const prevMap = new Map(photoGalleryGroups.map(item => [item.id, item.currentIdx || 0]));
+        photoGalleryGroups = snap.docs
+          .map(d => {
+            const data = d.data();
+            const imgs = getGroupImages(data);
+            return {
+              id: d.id,
+              images: imgs,
+              caption: data.caption || '',
+              author: data.author || '회원',
+              currentIdx: prevMap.get(d.id) || 0
+            };
+          })
+          .filter(item => item.images.length > 0);
+        renderPhotoGalleryList();
       }));
 
       unsubs.push(onSnapshot(collection(db, 'members'), (snap) => {
